@@ -1,19 +1,32 @@
+// Matches the pill-style links in the desktop header.
 .categories-trigger {
   display: inline-flex;
   align-items: center;
-  gap: 0.25rem;
-  font-weight: 500;
+  gap: 0.2rem;
+  height: 3.8rem !important;
+  padding: 0 1rem 0 1.4rem !important;
+  border-radius: 999px !important;
+  font-family: inherit !important;
+  font-size: 1.5rem !important;
+  font-weight: 600 !important;
   line-height: 1;
-  color: #046bc2;
+  letter-spacing: normal !important;
+  color: var(--c-text) !important;
   text-decoration: none;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  padding: 0.5rem 0.3rem;
-  transition: background 0.15s;
+  transition: background 0.2s, color 0.2s;
   cursor: pointer;
 
-  &:hover {
-    background: #e7f0ff;
+  &:hover,
+  &[aria-expanded='true'] {
+    background: var(--c-bg);
+    color: var(--c-ink) !important;
+  }
+
+  .caret {
+    margin: 0 !important;
+    font-size: 2rem;
+    width: 2rem;
+    height: 2rem;
   }
 }
 .caret-v {
@@ -25,8 +38,7 @@
 .cat-img {
   width: 36px;
   height: 36px;
-  object-fit: cover;
-  border-radius: 4px;
+  object-fit: contain;
   margin-right: 0.5rem;
 }
 .cat-name {
@@ -64,17 +76,28 @@ li {
 }
 
 .sidenav-row {
-  color: #046bc2;
+  color: var(--c-text);
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+
+  > .mat-icon:first-child {
+    color: var(--c-muted);
+  }
+  &:hover {
+    background: var(--c-bg);
+  }
   width: 100%;
   display: grid;
   grid-template-columns: 24px 1fr 24px;
   align-items: center;
   gap: 0.75rem;
-  padding: 0.6rem 0.3rem;
+  padding: 1rem 1.2rem;
   background: transparent;
   border: 0;
   text-align: left;
-  font: inherit;
+  font-family: inherit;
+  font-size: 1.5rem;
 }
 
 .mobile-list {
@@ -84,7 +107,8 @@ li {
   margin: 0.25rem 0 0.5rem;
 
   a {
-    color: #046bc2;
+    color: var(--c-text);
+    font-weight: 600;
   }
 }
 
@@ -97,7 +121,7 @@ li {
   text-decoration: none;
 }
 .mobile-item:hover {
-  background: #e7f0ff;
+  background: var(--c-bg);
 }
 .mobile-item .img {
   width: 24px;

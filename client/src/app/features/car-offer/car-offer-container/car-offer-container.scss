@@ -19,9 +19,9 @@
   position: relative;
   display: flex;
   align-items: center;
-  height: 4.8rem;
+  height: 4.2rem;
   border: 1px solid var(--c-border);
-  border-radius: var(--radius);
+  border-radius: var(--radius-sm);
   background: var(--c-bg);
   transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
 

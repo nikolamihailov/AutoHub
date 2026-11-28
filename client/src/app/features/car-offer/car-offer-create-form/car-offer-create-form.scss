@@ -47,7 +47,7 @@
 .grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 2rem;
+  gap: 1.6rem 2rem;
 }
 
 .field {
@@ -72,26 +72,33 @@ input,
 select,
 textarea {
   width: 100%;
-  min-height: 4.8rem;
-  padding: 1.1rem 1.4rem;
+  min-height: 4.2rem;
+  padding: 0.8rem 1.2rem;
   border: 1px solid var(--c-border);
-  border-radius: var(--radius);
+  border-radius: var(--radius-sm);
   background: #fff;
   font: inherit;
-  font-size: 1.5rem;
+  font-size: 1.45rem;
   color: var(--c-ink);
 
   &:focus {
     border-color: var(--c-primary);
     box-shadow: 0 0 0 4px var(--c-primary-50);
   }
+  // Green / red feedback once a field has been edited
   &.valid {
-    border-color: var(--c-border);
-    background: #fff;
+    border-color: var(--c-success);
+    background: #f6fff8;
+  }
+  &.valid:focus {
+    box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.12);
   }
   &.invalid {
     border-color: var(--c-danger);
-    background: #fff;
+    background: #fff8f8;
+  }
+  &.invalid:focus {
+    box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.1);
   }
 }
 
@@ -151,7 +158,7 @@ textarea {
   }
   span {
     display: block;
-    padding: 0.9rem 2.4rem;
+    padding: 0.6rem 2rem;
     border-radius: var(--radius-sm);
     font-weight: 700;
     color: var(--c-muted);

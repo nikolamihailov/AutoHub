@@ -462,7 +462,7 @@ form.ah-form {
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: 1.8rem;
+  gap: 1.6rem;
   width: 100%;
   max-width: none;
 
@@ -484,13 +484,13 @@ form.ah-form {
   select,
   textarea {
     width: 100%;
-    min-height: 4.8rem;
-    padding: 1.1rem 1.4rem;
+    min-height: 4.2rem;
+    padding: 0.8rem 1.2rem;
     border: 1px solid var(--c-border);
-    border-radius: var(--radius);
+    border-radius: var(--radius-sm);
     background: #fff;
     font: inherit;
-    font-size: 1.5rem;
+    font-size: 1.45rem;
     color: var(--c-ink);
     transition: border-color 0.2s, box-shadow 0.2s;
 
@@ -498,13 +498,20 @@ form.ah-form {
       border-color: var(--c-primary);
       box-shadow: 0 0 0 4px var(--c-primary-50);
     }
+    // Green / red feedback once a field has been edited
     &.valid {
-      border-color: var(--c-border);
-      background: #fff;
+      border-color: var(--c-success);
+      background: #f6fff8;
+    }
+    &.valid:focus {
+      box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.12);
     }
     &.invalid {
       border-color: var(--c-danger);
-      background: #fff;
+      background: #fff8f8;
+    }
+    &.invalid:focus {
+      box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.1);
     }
   }
 
@@ -513,14 +520,14 @@ form.ah-form {
   }
 
   .input-wrapper input {
-    padding-right: 4.8rem;
+    padding-right: 4.4rem;
   }
 
   .eye-btn {
     top: 50%;
-    right: 0.8rem;
-    width: 3.6rem;
-    height: 3.6rem;
+    right: 0.6rem;
+    width: 3.2rem;
+    height: 3.2rem;
     color: var(--c-muted);
   }
 
@@ -532,7 +539,7 @@ form.ah-form {
 
   button[type='submit'] {
     width: 100%;
-    height: 4.8rem;
+    height: 4.4rem;
     margin: 0.4rem 0 0;
     padding: 0 2rem;
     border-radius: 999px;
@@ -689,9 +696,9 @@ form.ah-form {
   position: relative;
   display: flex;
   align-items: center;
-  height: 4.6rem;
+  height: 4.2rem;
   border: 1px solid var(--c-border);
-  border-radius: var(--radius);
+  border-radius: var(--radius-sm);
   background: var(--c-bg);
   transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
 

@@ -59,10 +59,13 @@
     </div>
 
     <div class="navbar-right">
-      <button mat-icon-button class="profile-btn" [matMenuTriggerFor]="profileMenu">
-        <mat-icon style="font-size: 2.6rem">account_circle</mat-icon>
+      @if (!(isLoggedIn() && isAdmin() && showAdminNav)) {
+      <a class="sell-btn" routerLink="/car-offers/add"><mat-icon>add</mat-icon> Sell your car</a>
+      }
+      <button type="button" class="profile-btn" [matMenuTriggerFor]="profileMenu" aria-label="Account menu">
+        <mat-icon>{{ isLoggedIn() ? 'person' : 'person_outline' }}</mat-icon>
       </button>
-      <mat-menu #profileMenu="matMenu">
+      <mat-menu #profileMenu="matMenu" xPosition="before" class="account-menu">
         @if (!isLoggedIn()) {
         <a
           mat-menu-item
