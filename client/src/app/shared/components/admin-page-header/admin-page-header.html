@@ -8,11 +8,3 @@
   </div>
   <div class="head__actions"><ng-content /></div>
 </header>
-
-<nav class="tabs" aria-label="Admin sections">
-  @for (tab of tabs; track tab.link) {
-  <a [routerLink]="tab.link" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
-    <mat-icon>{{ tab.icon }}</mat-icon>{{ tab.label }}
-  </a>
-  }
-</nav>
