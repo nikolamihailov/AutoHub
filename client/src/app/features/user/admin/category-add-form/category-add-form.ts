@@ -5,10 +5,10 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { FormErrMessagesComponent } from '../../../../shared/components';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
-import { finalize } from 'rxjs';
+import { Observable, finalize, of, switchMap } from 'rxjs';
 import { ToastrService } from 'ngx-toastr';
 import imageCompression from 'browser-image-compression';
-import { AuthService, CategoryService } from '../../../../core/services';
+import { AuthService, CategoryService, UploadService } from '../../../../core/services';
 import { FormHelper } from '../../../../shared/utils';
 import { FORM_ERROR_MESSAGES } from '../../../../shared/constants';
 
@@ -23,6 +23,7 @@ export class CategoryAddForm {
   private categoryService = inject(CategoryService);
   private authService = inject(AuthService);
   private toast = inject(ToastrService);
+  private uploadService = inject(UploadService);
   private router = inject(Router);
   private destroyRef = inject(DestroyRef);
 
@@ -82,14 +83,14 @@ export class CategoryAddForm {
     this.isLoading = true;
     const { name } = this.addForm.value;
 
-    const categoryData = {
-      name,
-      categoryImage: this.categoryPreview ?? undefined,
-    };
+    // Upload the picked file to Blob storage first, then save its URL.
+    const image$: Observable<string | undefined> = this.categoryImageFile
+      ? this.uploadService.upload(this.categoryImageFile, 'categories')
+      : of(undefined);
 
-    this.categoryService
-      .createCategory(categoryData)
+    image$
       .pipe(
+        switchMap((categoryImage) => this.categoryService.createCategory({ name, categoryImage })),
         finalize(() => (this.isLoading = false)),
         takeUntilDestroyed(this.destroyRef),
       )

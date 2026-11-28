@@ -163,47 +163,14 @@
         ></form-err-messages>
       </div>
 
-      <div class="form-group">
-        <label for="mainImage">Main Image URL *</label>
-        <input
-          id="mainImage"
-          type="text"
-          formControlName="mainImage"
-          [class.invalid]="isInvalid('mainImage')"
-          [class.valid]="isValid('mainImage')"
-        />
-        <form-err-messages
-          [form]="carOfferForm"
-          field="mainImage"
-          [messages]="errorMessages['mainImage']!"
-        ></form-err-messages>
-
-        @if (carOfferForm.get('mainImage')?.value) {
-        <img class="img-preview" [src]="carOfferForm.get('mainImage')?.value" alt="Preview" width="100" height="100" />
-        }
-      </div>
-
-      <div class="form-group form-group--span">
-        <label for="otherImages">Gallery Images (URLs)</label>
-        <div class="add-image-row">
-          <input id="otherImages" [formControl]="newImageUrl" placeholder="https://...jpg" />
-          <button mat-stroked-button type="button" (click)="addImageUrl()">Add</button>
-        </div>
-
-        <div class="images-preview-row">
-          @for (ctrl of images.controls; let i = $index; track i) {
-          <div class="gallery-img-preview">
-            <img [src]="ctrl.value" alt="Gallery" width="100" height="100" />
-            <button mat-icon-button type="button" (click)="removeImage(i)" aria-label="Remove image">
-              <mat-icon>close</mat-icon>
-            </button>
-          </div>
-          }
-        </div>
-      </div>
+      <app-car-offer-images
+        [mainImage]="carOfferForm.controls.mainImage"
+        [images]="images"
+        (uploadingChange)="isUploading = $event"
+      />
     </div>
 
-    <button type="submit" [disabled]="carOfferForm.invalid || isSubmitting">
+    <button type="submit" [disabled]="carOfferForm.invalid || isSubmitting || isUploading">
       @if (isSubmitting) {
       <mat-progress-spinner class="inline-spinner" diameter="20" mode="indeterminate" [strokeWidth]="3" />
       } @else { Save changes }

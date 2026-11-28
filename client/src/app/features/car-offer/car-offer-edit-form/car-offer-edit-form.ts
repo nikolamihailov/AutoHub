@@ -15,7 +15,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { finalize } from 'rxjs';
 import { ToastrService } from 'ngx-toastr';
 import { AuthService, CarOfferService, CategoryService } from '../../../core/services';
-import { FormErrMessagesComponent } from '../../../shared/components';
+import { CarOfferImages, FormErrMessagesComponent } from '../../../shared/components';
 import { FormHelper } from '../../../shared/utils';
 import { FORM_ERROR_MESSAGES } from '../../../shared/constants';
 import { CarOffer, Category, Gearbox, Status } from '../../../models';
@@ -30,6 +30,7 @@ import { CarOffer, Category, Gearbox, Status } from '../../../models';
     MatButtonModule,
     MatProgressSpinnerModule,
     FormErrMessagesComponent,
+    CarOfferImages,
   ],
   templateUrl: './car-offer-edit-form.html',
   styleUrl: './car-offer-edit-form.scss',
@@ -50,7 +51,7 @@ export class CarOfferEditForm implements OnInit {
 
   errorMessages = FORM_ERROR_MESSAGES['carOfferForm'];
   protected status = Status;
-  protected imgUrlRe = /^(https?:\/\/.*\.(?:png|jpg|jpeg|gif|webp))(?:\?.*)?$/i;
+  isUploading = false;
 
   protected carOfferForm = this.fb.group({
     brand: this.fb.nonNullable.control<string>('', {
@@ -82,12 +83,11 @@ export class CarOfferEditForm implements OnInit {
       validators: [Validators.required, Validators.minLength(10), Validators.maxLength(1500)],
     }),
     mainImage: this.fb.nonNullable.control<string>('', {
-      validators: [Validators.required, Validators.pattern(this.imgUrlRe)],
+      validators: [Validators.required],
     }),
     images: this.fb.array<FormControl<string>>([]),
   });
 
-  newImageUrl = this.fb.nonNullable.control('', []);
 
   get images(): FormArray<FormControl<string>> {
     return this.carOfferForm.get('images') as FormArray<FormControl<string>>;
@@ -141,24 +141,9 @@ export class CarOfferEditForm implements OnInit {
     this.images.clear();
     (offer.images ?? []).forEach((img) => {
       this.images.push(
-        this.fb.nonNullable.control<string>(img, [Validators.pattern(this.imgUrlRe)]),
+        this.fb.nonNullable.control<string>(img),
       );
     });
-  }
-
-  addImageUrl() {
-    const url = this.newImageUrl.value.trim();
-    if (!url) return;
-    if (!this.imgUrlRe.test(url)) {
-      this.toast.error('Please enter a valid image URL');
-      return;
-    }
-    this.images.push(this.fb.nonNullable.control(url, [Validators.pattern(this.imgUrlRe)]));
-    this.newImageUrl.reset('');
-  }
-
-  removeImage(i: number) {
-    this.images.removeAt(i);
   }
 
   onSubmit() {

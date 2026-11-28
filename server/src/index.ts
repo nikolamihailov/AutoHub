@@ -5,6 +5,7 @@ connectDb()
   .then(() => {
     startServer();
   })
-  .catch(() => {
-    console.error('The API is shit');
+  .catch((error) => {
+    console.error('DB connect fail, LOL!', error);
+    process.exit(1);
   });

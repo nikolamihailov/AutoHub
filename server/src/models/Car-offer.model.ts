@@ -1,6 +1,7 @@
 import mongoose, { Schema } from 'mongoose';
 import { CategoryI } from './Category.model';
 import { UserI } from './User.model';
+import { isBlobUrl } from '../utils/blob';
 
 export enum Gearbox {
   MANUAL = 'manual',
@@ -78,10 +79,12 @@ const carOfferSchema = new Schema<CarOfferI>(
     mainImage: {
       type: String,
       required: true,
+      validate: { validator: isBlobUrl, message: 'Main image must be an uploaded image' },
     },
     images: [
       {
         type: String,
+        validate: { validator: isBlobUrl, message: 'Gallery images must be uploaded images' },
       },
     ],
     region: {

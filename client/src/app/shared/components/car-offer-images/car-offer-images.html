@@ -1,0 +1,57 @@
+<div class="form-group">
+  <label for="mainImage">Main Image *</label>
+  <input id="mainImage" type="file" accept="image/*" hidden (change)="onMainSelected($event)" #mainInput />
+
+  @if (mainImage().value) {
+  <div class="thumb thumb--main">
+    <img [src]="mainImage().value" alt="Main image preview" />
+    <button mat-icon-button type="button" (click)="removeMain()" aria-label="Remove main image">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+  } @else {
+  <button
+    type="button"
+    class="drop-zone"
+    [class.invalid]="mainImage().touched && mainImage().invalid"
+    (click)="mainInput.click()"
+  >
+    <mat-icon>add_photo_alternate</mat-icon>
+    <span>Upload main image</span>
+  </button>
+  @if (mainImage().touched && mainImage().hasError('required')) {
+  <p class="error">Main image is required.</p>
+  } }
+</div>
+
+<div class="form-group form-group--span">
+  <label for="galleryImages">Gallery Images ({{ images().length }}/{{ maxGallery }})</label>
+  <input
+    id="galleryImages"
+    type="file"
+    accept="image/*"
+    multiple
+    hidden
+    (change)="onGallerySelected($event)"
+    #galleryInput
+  />
+
+  <div class="thumbs">
+    @for (ctrl of images().controls; let i = $index; track ctrl) {
+    <div class="thumb">
+      <img [src]="ctrl.value" alt="Gallery image {{ i + 1 }}" />
+      <button mat-icon-button type="button" (click)="removeImage(i)" aria-label="Remove image">
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+    } @for (_ of [].constructor(pending()); track $index) {
+    <div class="thumb thumb--loading">
+      <mat-progress-spinner diameter="28" mode="indeterminate" [strokeWidth]="3" />
+    </div>
+    } @if (images().length + pending() < maxGallery) {
+    <button type="button" class="drop-zone drop-zone--small" (click)="galleryInput.click()">
+      <mat-icon>add</mat-icon>
+    </button>
+    }
+  </div>
+</div>

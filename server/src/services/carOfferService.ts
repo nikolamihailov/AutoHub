@@ -2,6 +2,7 @@ import { Sort } from '../enums/Sort.enum';
 import { CarOffer, CarOfferI, Status } from '../models/Car-offer.model';
 import { Category } from '../models/Category.model';
 import { User } from '../models/User.model';
+import { deleteImages } from '../utils/blob';
 
 const createCarOffer = (data: Partial<CarOfferI>) => CarOffer.create(data);
 
@@ -166,6 +167,7 @@ export const deleteCarOfferAndCleanup = async (
     ),
 
     User.updateMany({ savedCarOffers: offer._id }, { $pull: { savedCarOffers: offer._id } }),
+    deleteImages([offer.mainImage, ...(offer.images ?? [])]),
   ]);
 
   return { _id: offer._id };

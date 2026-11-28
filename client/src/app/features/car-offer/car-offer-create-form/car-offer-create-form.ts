@@ -15,7 +15,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { finalize } from 'rxjs';
 import { AuthService, CarOfferService, CategoryService } from '../../../core/services';
-import { FormErrMessagesComponent } from '../../../shared/components';
+import { CarOfferImages, FormErrMessagesComponent } from '../../../shared/components';
 import { FORM_ERROR_MESSAGES } from '../../../shared/constants';
 import { FormHelper } from '../../../shared/utils';
 import { CarOffer, Gearbox, Status } from '../../../models';
@@ -30,6 +30,7 @@ import { CarOffer, Gearbox, Status } from '../../../models';
     MatButtonModule,
     MatProgressSpinnerModule,
     FormErrMessagesComponent,
+    CarOfferImages,
   ],
   templateUrl: './car-offer-create-form.html',
   styleUrl: './car-offer-create-form.scss',
@@ -49,7 +50,7 @@ export class CarOfferCreateForm implements OnInit {
 
   errorMessages = FORM_ERROR_MESSAGES['carOfferForm'];
 
-  private imgUrlRe = /^(https?:\/\/.*\.(?:png|jpg|jpeg|gif|webp))(?:\?.*)?$/i;
+  isUploading = false;
 
   protected carOfferForm = this.fb.group({
     brand: this.fb.nonNullable.control('', [
@@ -84,14 +85,10 @@ export class CarOfferCreateForm implements OnInit {
       Validators.minLength(10),
       Validators.maxLength(1500),
     ]),
-    mainImage: this.fb.nonNullable.control('', [
-      Validators.required,
-      Validators.pattern(this.imgUrlRe),
-    ]),
+    mainImage: this.fb.nonNullable.control('', [Validators.required]),
     images: this.fb.array<FormControl<string>>([]),
   });
 
-  newImageUrl = this.fb.nonNullable.control('', []);
 
   get images(): FormArray<FormControl<string>> {
     return this.carOfferForm.get('images') as FormArray<FormControl<string>>;
@@ -105,21 +102,6 @@ export class CarOfferCreateForm implements OnInit {
       next: (cats) => (this.categories = cats ?? []),
       error: () => this.toast.error('Could not load categories'),
     });
-  }
-
-  addImageUrl() {
-    const url = this.newImageUrl.value.trim();
-    if (!url) return;
-    if (!this.imgUrlRe.test(url)) {
-      this.toast.error('Please enter a valid image URL');
-      return;
-    }
-    this.images.push(this.fb.nonNullable.control(url, [Validators.pattern(this.imgUrlRe)]));
-    this.newImageUrl.reset('');
-  }
-
-  removeImage(i: number) {
-    this.images.removeAt(i);
   }
 
   onSubmit() {

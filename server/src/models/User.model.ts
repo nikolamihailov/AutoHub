@@ -1,5 +1,6 @@
 import mongoose from 'mongoose';
 import bcrypt from 'bcrypt';
+import { isBlobUrl } from '../utils/blob';
 
 export interface UserI {
   _id: mongoose.Types.ObjectId;
@@ -55,6 +56,10 @@ const userSchema = new mongoose.Schema<UserI>(
     avatar: {
       type: String,
       default: '',
+      validate: {
+        validator: (v: string) => v === '' || isBlobUrl(v),
+        message: 'Avatar must be an uploaded image!',
+      },
     },
     role: {
       type: String,

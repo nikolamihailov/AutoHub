@@ -5,10 +5,10 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { CommonModule } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { finalize } from 'rxjs';
+import { finalize, of, switchMap } from 'rxjs';
 import { ToastrService } from 'ngx-toastr';
 import imageCompression from 'browser-image-compression';
-import { AuthService, UserService } from '../../../core/services';
+import { AuthService, UserService, UploadService } from '../../../core/services';
 import { FormErrMessagesComponent } from '../../../shared/components';
 import { FormHelper } from '../../../shared/utils';
 import { FORM_ERROR_MESSAGES } from '../../../shared/constants';
@@ -32,6 +32,7 @@ export class ProfileEditForm implements OnInit {
   private authService = inject(AuthService);
   private router = inject(Router);
   private toast = inject(ToastrService);
+  private uploadService = inject(UploadService);
   private destroyRef = inject(DestroyRef);
 
   protected formHelper = FormHelper;
@@ -109,16 +110,17 @@ export class ProfileEditForm implements OnInit {
     this.isLoading = true;
     const { firstName, lastName, accountType } = this.editForm.value;
 
-    const userData = {
-      firstName,
-      lastName,
-      accountType,
-      avatar: this.avatarPreview ?? undefined,
-    };
+    // A newly picked file is uploaded first; otherwise keep the current avatar URL
+    // (or '' when the avatar was removed).
+    const avatar$ = this.avatarFile
+      ? this.uploadService.upload(this.avatarFile, 'avatars')
+      : of(this.avatarPreview ?? '');
 
-    this.userService
-      .updateProfile(userData)
+    avatar$
       .pipe(
+        switchMap((avatar) =>
+          this.userService.updateProfile({ firstName, lastName, accountType, avatar }),
+        ),
         finalize(() => (this.isLoading = false)),
         takeUntilDestroyed(this.destroyRef),
       )

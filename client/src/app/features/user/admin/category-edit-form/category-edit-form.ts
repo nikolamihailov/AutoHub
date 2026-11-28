@@ -4,10 +4,10 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
-import { finalize } from 'rxjs';
+import { Observable, finalize, of, switchMap } from 'rxjs';
 import imageCompression from 'browser-image-compression';
 import { ToastrService } from 'ngx-toastr';
-import { AuthService, CategoryService } from '../../../../core/services';
+import { AuthService, CategoryService, UploadService } from '../../../../core/services';
 import { FormErrMessagesComponent } from '../../../../shared/components';
 import { FormHelper } from '../../../../shared/utils';
 import { FORM_ERROR_MESSAGES } from '../../../../shared/constants';
@@ -24,6 +24,7 @@ export class CategoryEditForm {
   private categoryService = inject(CategoryService);
   private authService = inject(AuthService);
   private toast = inject(ToastrService);
+  private uploadService = inject(UploadService);
   private router = inject(Router);
   private route = inject(ActivatedRoute);
   private destroyRef = inject(DestroyRef);
@@ -132,14 +133,16 @@ export class CategoryEditForm {
     this.isSubmitting = true;
     const { name } = this.editForm.value;
 
-    const categoryData = {
-      name,
-      categoryImage: this.categoryPreview ?? undefined,
-    };
+    // A newly picked file is uploaded first; otherwise keep the existing image URL.
+    const image$: Observable<string | undefined> = this.categoryImageFile
+      ? this.uploadService.upload(this.categoryImageFile, 'categories')
+      : of(this.categoryPreview ?? undefined);
 
-    this.categoryService
-      .updateCategory(this.categoryId, categoryData)
+    image$
       .pipe(
+        switchMap((categoryImage) =>
+          this.categoryService.updateCategory(this.categoryId, { name, categoryImage }),
+        ),
         finalize(() => (this.isSubmitting = false)),
         takeUntilDestroyed(this.destroyRef),
       )

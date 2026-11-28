@@ -1,5 +1,6 @@
 import { Sort } from '../enums/Sort.enum';
 import { CategoryI, Category } from '../models/Category.model';
+import { deleteImages } from '../utils/blob';
 
 const getAllCategories = () => Category.find();
 
@@ -41,7 +42,11 @@ const createCategory = (data: Partial<CategoryI>) => Category.create(data);
 const editCategory = (id: string, data: Partial<CategoryI>) =>
   Category.findByIdAndUpdate(id, data, { new: true, runValidators: true });
 
-const deleteCategory = (id: string) => Category.findByIdAndDelete(id);
+const deleteCategory = async (id: string) => {
+  const deleted = await Category.findByIdAndDelete(id);
+  await deleteImages([deleted?.categoryImage]);
+  return deleted;
+};
 
 const getAllCount = async () => {
   const count = await Category.estimatedDocumentCount();

@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import { isBlobUrl } from '../utils/blob';
 
 export interface CategoryI {
   _id: mongoose.Types.ObjectId;
@@ -17,6 +18,7 @@ const categorySchema = new mongoose.Schema(
     categoryImage: {
       type: String,
       required: [true, 'Category Image is required!'],
+      validate: { validator: isBlobUrl, message: 'Category image must be an uploaded image!' },
     },
   },
   { timestamps: true }

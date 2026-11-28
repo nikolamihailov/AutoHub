@@ -5,6 +5,7 @@ import bcrypt from 'bcrypt';
 import { Role, User, UserI } from '../models/User.model';
 import { Sort } from '../enums/Sort.enum';
 import { CarOffer } from '../models/Car-offer.model';
+import { deleteImages } from '../utils/blob';
 
 dotenv.config();
 const SECRET = process.env.JWT_SECRET; // sample secret
@@ -146,7 +147,10 @@ const deleteUser = async (id: string) => {
   const user = await User.findById(id);
   if (!user) throw new Error('User not found');
 
-  const offers = await CarOffer.find({ creator: user._id }, { _id: 1 }).lean();
+  const offers = await CarOffer.find(
+    { creator: user._id },
+    { _id: 1, mainImage: 1, images: 1 }
+  ).lean();
   const offerIds = offers.map((o) => o._id);
 
   if (offerIds.length > 0) {
@@ -165,6 +169,7 @@ const deleteUser = async (id: string) => {
   }
 
   await User.deleteOne({ _id: user._id });
+  await deleteImages([user.avatar, ...offers.flatMap((o) => [o.mainImage, ...(o.images ?? [])])]);
 
   return { deletedUserId: String(user._id), deletedOffersCount: offerIds.length };
 };

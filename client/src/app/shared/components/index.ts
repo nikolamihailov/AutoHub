@@ -9,3 +9,4 @@ export * from './header-mobile/header-mobile';
 export * from './layout/layout';
 export * from './logo/logo';
 export * from './statistics/statistics';
+export * from './car-offer-images/car-offer-images';
