@@ -428,6 +428,71 @@ body {
   }
 }
 
+// Skeleton placeholders (shimmering blocks shown while content loads)
+.ah-skel {
+  display: block;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #e9eef5 25%, #f5f8fc 50%, #e9eef5 75%);
+  background-size: 200% 100%;
+  animation: ah-shimmer 1.4s ease-in-out infinite;
+}
+.ah-skel--line { height: 1.4rem; }
+.ah-skel--lg { height: 2.4rem; }
+.ah-skel--icon { width: 7.2rem; height: 6rem; border-radius: var(--radius); }
+.ah-skel--chip { width: 8rem; height: 2.8rem; border-radius: 999px; }
+
+// Card-shaped skeleton matching app-car-offer-card's footprint
+.ah-skel-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-lg);
+  background: #fff;
+}
+.ah-skel-card__media {
+  aspect-ratio: 16 / 10;
+  border-radius: 0;
+}
+.ah-skel-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  flex: 1;
+  min-height: 19rem;
+  padding: 2rem 2.2rem;
+}
+.ah-skel-card__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+.ah-skel-card__foot {
+  width: 100%;
+  margin-top: auto;
+}
+
+.category--skeleton {
+  pointer-events: none;
+}
+
+.ah-fade-in {
+  animation: ah-fade-in 0.35s ease-out both;
+}
+
+@keyframes ah-shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+@keyframes ah-fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ah-skel,
+  .ah-fade-in { animation: none; }
+}
+
 .ah-loading {
   display: flex;
   justify-content: center;

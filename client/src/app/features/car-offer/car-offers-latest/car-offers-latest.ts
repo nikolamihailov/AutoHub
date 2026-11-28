@@ -1,6 +1,5 @@
 import { Component, DestroyRef, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { finalize } from 'rxjs';
 import { CarOfferService } from '../../../core/services';
 import { CarOfferCard } from '../car-offer-card/car-offer-card';
@@ -9,7 +8,7 @@ import { CarOffer } from '../../../models';
 
 @Component({
   selector: 'app-car-offers-latest',
-  imports: [CarOfferCard, MatProgressSpinnerModule],
+  imports: [CarOfferCard],
   templateUrl: './car-offers-latest.html',
   styleUrl: './car-offers-latest.scss',
   animations: [cardAnimation, listAnimation],
@@ -19,6 +18,7 @@ export class CarOffersLatest {
   private destroyRef = inject(DestroyRef);
 
   protected isLoading = true;
+  protected readonly skeletonCards = Array.from({ length: 4 });
   protected offers: CarOffer[] = [];
   ngOnInit() {
     const LIMIT = '4';

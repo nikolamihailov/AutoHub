@@ -1,6 +1,20 @@
 @if (isLoading) {
-<div class="ah-loading">
-  <mat-progress-spinner diameter="48" mode="indeterminate" [strokeWidth]="4"></mat-progress-spinner>
+<div class="ah-offer-grid" aria-busy="true" aria-label="Loading latest offers">
+  @for (s of skeletonCards; track $index) {
+  <div class="ah-skel-card" aria-hidden="true">
+    <div class="ah-skel ah-skel-card__media"></div>
+    <div class="ah-skel-card__body">
+      <span class="ah-skel ah-skel--line" style="width: 70%"></span>
+      <span class="ah-skel ah-skel--line ah-skel--lg" style="width: 45%"></span>
+      <div class="ah-skel-card__chips">
+        <span class="ah-skel ah-skel--chip"></span>
+        <span class="ah-skel ah-skel--chip"></span>
+        <span class="ah-skel ah-skel--chip"></span>
+      </div>
+      <span class="ah-skel ah-skel--line ah-skel-card__foot"></span>
+    </div>
+  </div>
+  }
 </div>
 } @else {
 <div class="ah-offer-grid" [@listAnimation]>

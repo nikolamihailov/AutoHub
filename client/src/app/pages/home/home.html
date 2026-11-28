@@ -23,7 +23,7 @@
   </div>
 </section>
 
-@if (categories().length) {
+@if (categories() === undefined || categories()!.length) {
 <section class="section">
   <div class="ah-section-head">
     <div>
@@ -31,14 +31,23 @@
       <h2 class="ah-section-title">Browse by body type</h2>
     </div>
   </div>
-  <div class="categories">
-    @for (cat of categories(); track cat._id) {
-    <a class="category" routerLink="/car-offers" [queryParams]="{ category: cat.name }">
+  <div class="categories" [attr.aria-busy]="categories() === undefined">
+    @if (categories(); as cats) {
+    @for (cat of cats; track cat._id) {
+    <a class="category ah-fade-in" routerLink="/car-offers" [queryParams]="{ category: cat.name }">
       @if (cat.categoryImage) {
       <img [src]="cat.categoryImage" [alt]="cat.name" loading="lazy" />
       }
       <span>{{ cat.name }}</span>
     </a>
+    }
+    } @else {
+    @for (t of skeletonTiles; track $index) {
+    <div class="category category--skeleton" aria-hidden="true">
+      <span class="ah-skel ah-skel--icon"></span>
+      <span class="ah-skel ah-skel--line" style="width: 60%"></span>
+    </div>
+    }
     }
   </div>
 </section>
