@@ -11,7 +11,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { finalize } from 'rxjs';
 import { AuthService, CarOfferService, CategoryService } from '../../../core/services';
@@ -31,6 +31,7 @@ import { CarOffer, Gearbox, Status } from '../../../models';
     MatProgressSpinnerModule,
     FormErrMessagesComponent,
     CarOfferImages,
+    RouterLink,
   ],
   templateUrl: './car-offer-create-form.html',
   styleUrl: './car-offer-create-form.scss',

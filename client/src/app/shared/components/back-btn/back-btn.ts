@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, input } from '@angular/core';
 import { Location } from '@angular/common';
 import { MatIcon } from '@angular/material/icon';
 
@@ -10,6 +10,9 @@ import { MatIcon } from '@angular/material/icon';
 })
 export class BackBtn {
   private location = inject(Location);
+
+  /** Render in normal flow (inside a page header) instead of pinned top-left. */
+  inline = input(false);
 
   goBack() {
     this.location.back();

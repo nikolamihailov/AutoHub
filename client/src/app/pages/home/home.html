@@ -1,90 +1,99 @@
 <section class="hero">
-  <div class="hero__content">
-    <h1 class="hero__title">Find your next car with ease</h1>
-    <p class="hero__subtitle">Browse verified listings, compare prices, and chose your next car.</p>
+  <div class="hero__inner">
+    <span class="hero__eyebrow"><mat-icon>verified</mat-icon> Trusted car marketplace</span>
+    <h1 class="hero__title">Find your next car<br />with ease</h1>
+    <p class="hero__subtitle">Browse verified listings, compare prices and contact sellers directly. No hassle.</p>
 
-    <div class="hero__ctas">
-      <div class="cta-buttons">
-        <a mat-stroked-button color="primary" routerLink="/car-offers" class="rounded-btn">
-          <mat-icon>directions_car</mat-icon>
-          Explore Car Offers
-        </a>
+    <form class="hero__search" (submit)="search($event, searchInput.value)" role="search">
+      <mat-icon aria-hidden="true">search</mat-icon>
+      <input #searchInput type="text" placeholder="Search brand or model, e.g. Golf" aria-label="Search car offers" />
+      <button type="submit" class="ah-btn ah-btn--primary">Search</button>
+    </form>
 
-        <a mat-stroked-button routerLink="/contacts" class="rounded-btn">
-          <mat-icon>support_agent</mat-icon>
-          Contact Us
-        </a>
-      </div>
+    <div class="hero__links">
+      <a routerLink="/car-offers" class="ah-btn ah-btn--ghost"><mat-icon>directions_car</mat-icon> All offers</a>
+      <a routerLink="/contacts" class="ah-btn ah-btn--ghost"><mat-icon>support_agent</mat-icon> Contact us</a>
     </div>
   </div>
 </section>
 
-<section class="latest">
-  <div>
-    <span class="heading-sub">Cars</span>
-    <h2 class="heading-secondary">Latest car offers</h2>
+@if (categories().length) {
+<section class="section">
+  <div class="ah-section-head">
+    <div>
+      <span class="ah-eyebrow">Categories</span>
+      <h2 class="ah-section-title">Browse by body type</h2>
+    </div>
   </div>
-  <a mat-button routerLink="/car-offers">
-    <mat-icon>directions_car</mat-icon>
-    View All
-  </a>
+  <div class="categories">
+    @for (cat of categories(); track cat._id) {
+    <a class="category" routerLink="/car-offers" [queryParams]="{ category: cat.name }">
+      @if (cat.categoryImage) {
+      <img [src]="cat.categoryImage" [alt]="cat.name" loading="lazy" />
+      }
+      <span>{{ cat.name }}</span>
+    </a>
+    }
+  </div>
+</section>
+}
+
+<section class="section">
+  <div class="ah-section-head">
+    <div>
+      <span class="ah-eyebrow">Fresh listings</span>
+      <h2 class="ah-section-title">Latest car offers</h2>
+    </div>
+    <a routerLink="/car-offers" class="view-all">View all <mat-icon>arrow_forward</mat-icon></a>
+  </div>
   <app-car-offers-latest></app-car-offers-latest>
 </section>
 
-<section class="perks">
-  <div>
-    <span class="heading-sub">Perks</span>
-    <h2 class="heading-secondary">Why choose AutoHub?</h2>
+<section class="section">
+  <div class="ah-section-head">
+    <div>
+      <span class="ah-eyebrow">Why AutoHub</span>
+      <h2 class="ah-section-title">Buying a car, made simple</h2>
+    </div>
   </div>
-  <div class="perks__grid">
+  <div class="perks">
+    @for (perk of perks; track perk.title) {
     <div class="perk">
-      <mat-icon>verified_user</mat-icon>
-      <h3>Trusted sellers</h3>
-      <p>We keep listings clean and transparent.</p>
+      <span class="perk__icon"><mat-icon>{{ perk.icon }}</mat-icon></span>
+      <h3>{{ perk.title }}</h3>
+      <p>{{ perk.text }}</p>
     </div>
-    <div class="perk">
-      <mat-icon>price_check</mat-icon>
-      <h3>Fair prices</h3>
-      <p>Compare across thousands of offers quickly.</p>
-    </div>
-    <div class="perk">
-      <mat-icon>schedule</mat-icon>
-      <h3>Fast search</h3>
-      <p>Smart filters help you find the right match.</p>
-    </div>
-    <div class="perk">
-      <mat-icon>favorite</mat-icon>
-      <h3>Save & track</h3>
-      <p>Save favourites and watch price changes.</p>
-    </div>
+    }
   </div>
 </section>
 
-<section class="faq">
-  <div>
-    <span class="heading-sub">F&Q</span>
-    <h2 class="heading-secondary">Frequently Asked Questions</h2>
+<section class="section faq">
+  <div class="ah-section-head">
+    <div>
+      <span class="ah-eyebrow">FAQ</span>
+      <h2 class="ah-section-title">Frequently asked questions</h2>
+    </div>
   </div>
-  <mat-accordion class="faq-accordion">
+  <mat-accordion class="faq__list">
+    @for (item of faq; track item.q) {
     <mat-expansion-panel>
       <mat-expansion-panel-header>
-        <mat-panel-title> How do I contact a seller? </mat-panel-title>
+        <mat-panel-title>{{ item.q }}</mat-panel-title>
       </mat-expansion-panel-header>
-      <p>Open the offer and use the email that is for the creator of the offer.</p>
+      <p>{{ item.a }}</p>
     </mat-expansion-panel>
-
-    <mat-expansion-panel>
-      <mat-expansion-panel-header>
-        <mat-panel-title> Can I save car offers? </mat-panel-title>
-      </mat-expansion-panel-header>
-      <p>Yes—click the heart icon on any offer to add it to your saved list.</p>
-    </mat-expansion-panel>
-
-    <mat-expansion-panel>
-      <mat-expansion-panel-header>
-        <mat-panel-title> Do you verify listings? </mat-panel-title>
-      </mat-expansion-panel-header>
-      <p>We monitor and remove suspicious posts to keep the marketplace clean.</p>
-    </mat-expansion-panel>
+    }
   </mat-accordion>
+</section>
+
+<section class="section">
+  <div class="cta">
+    <div>
+      <h2>Selling your car?</h2>
+      <p>List it in minutes with photos and reach buyers across the country.</p>
+    </div>
+    <a routerLink="/car-offers/add" class="ah-btn ah-btn--light">
+      <mat-icon>add_circle</mat-icon> Create an offer
+    </a>
+  </div>
 </section>

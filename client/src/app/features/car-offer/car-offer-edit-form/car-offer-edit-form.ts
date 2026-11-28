@@ -11,7 +11,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
 import { ToastrService } from 'ngx-toastr';
 import { AuthService, CarOfferService, CategoryService } from '../../../core/services';
@@ -31,9 +31,10 @@ import { CarOffer, Category, Gearbox, Status } from '../../../models';
     MatProgressSpinnerModule,
     FormErrMessagesComponent,
     CarOfferImages,
+    RouterLink,
   ],
   templateUrl: './car-offer-edit-form.html',
-  styleUrl: './car-offer-edit-form.scss',
+  styleUrl: '../car-offer-create-form/car-offer-create-form.scss',
 })
 export class CarOfferEditForm implements OnInit {
   private fb = inject(FormBuilder);
@@ -52,6 +53,7 @@ export class CarOfferEditForm implements OnInit {
   errorMessages = FORM_ERROR_MESSAGES['carOfferForm'];
   protected status = Status;
   isUploading = false;
+  protected returnTo = this.route.snapshot.queryParamMap.get('returnTo') ?? '/car-offers/mine';
 
   protected carOfferForm = this.fb.group({
     brand: this.fb.nonNullable.control<string>('', {

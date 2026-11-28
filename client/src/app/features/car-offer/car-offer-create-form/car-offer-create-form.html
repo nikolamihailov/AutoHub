@@ -1,152 +1,118 @@
-<div class="car-offer-form-wrapper">
-  <form [formGroup]="carOfferForm" (ngSubmit)="onSubmit()">
+<form class="offer-form" [formGroup]="carOfferForm" (ngSubmit)="onSubmit()">
+  <section class="ah-surface fs">
+    <header class="fs__head">
+      <span class="fs__num">1</span>
+      <div>
+        <h2>Photos</h2>
+        <p>Good photos sell cars. Start with a clear front three-quarter shot.</p>
+      </div>
+    </header>
+    <app-car-offer-images
+      [mainImage]="carOfferForm.controls.mainImage"
+      [images]="images"
+      (uploadingChange)="isUploading = $event"
+    />
+  </section>
+
+  <section class="ah-surface fs">
+    <header class="fs__head">
+      <span class="fs__num">2</span>
+      <div>
+        <h2>Vehicle</h2>
+        <p>The basics buyers filter by.</p>
+      </div>
+    </header>
     <div class="grid">
-      <div class="form-group">
-        <label for="brand">Brand *</label>
-        <input
-          id="brand"
-          type="text"
-          formControlName="brand"
-          [class.invalid]="isInvalid('brand')"
-          [class.valid]="isValid('brand')"
-        />
+      <div class="field">
+        <label for="brand">Brand</label>
+        <input id="brand" type="text" formControlName="brand" placeholder="e.g. Volkswagen"
+          [class.invalid]="isInvalid('brand')" [class.valid]="isValid('brand')" />
         <form-err-messages [form]="carOfferForm" field="brand" [messages]="errorMessages['brand']!"></form-err-messages>
       </div>
-
-      <div class="form-group">
-        <label for="model">Model *</label>
-        <input
-          id="model"
-          type="text"
-          formControlName="model"
-          [class.invalid]="isInvalid('model')"
-          [class.valid]="isValid('model')"
-        />
+      <div class="field">
+        <label for="model">Model</label>
+        <input id="model" type="text" formControlName="model" placeholder="e.g. Golf 1.4 TSI"
+          [class.invalid]="isInvalid('model')" [class.valid]="isValid('model')" />
         <form-err-messages [form]="carOfferForm" field="model" [messages]="errorMessages['model']!"></form-err-messages>
       </div>
-
-      <div class="form-group">
-        <label for="price">Price (€) *</label>
-        <input
-          id="price"
-          type="number"
-          formControlName="price"
-          [class.invalid]="isInvalid('price')"
-          [class.valid]="isValid('price')"
-        />
-        <form-err-messages [form]="carOfferForm" field="price" [messages]="errorMessages['price']!"></form-err-messages>
-      </div>
-
-      <div class="form-group">
-        <label for="year">Year *</label>
-        <input
-          id="year"
-          type="number"
-          formControlName="year"
-          [class.invalid]="isInvalid('year')"
-          [class.valid]="isValid('year')"
-        />
-        <form-err-messages [form]="carOfferForm" field="year" [messages]="errorMessages['year']!"></form-err-messages>
-      </div>
-
-      <div class="form-group">
-        <label for="mileage">Mileage (km) *</label>
-        <input
-          id="mileage"
-          type="number"
-          formControlName="mileage"
-          [class.invalid]="isInvalid('mileage')"
-          [class.valid]="isValid('mileage')"
-        />
-        <form-err-messages
-          [form]="carOfferForm"
-          field="mileage"
-          [messages]="errorMessages['mileage']!"
-        ></form-err-messages>
-      </div>
-
-      <div class="form-group">
-        <label for="region">Region *</label>
-        <input
-          id="region"
-          type="text"
-          formControlName="region"
-          [class.invalid]="isInvalid('region')"
-          [class.valid]="isValid('region')"
-        />
-        <form-err-messages
-          [form]="carOfferForm"
-          field="region"
-          [messages]="errorMessages['region']!"
-        ></form-err-messages>
-      </div>
-
-      <div class="form-group">
-        <label for="category">Category *</label>
-        <select
-          id="category"
-          formControlName="category"
-          [class.valid]="isValid('category')"
-          [class.invalid]="isInvalid('category')"
-        >
+      <div class="field">
+        <label for="category">Category</label>
+        <select id="category" formControlName="category"
+          [class.valid]="isValid('category')" [class.invalid]="isInvalid('category')">
           <option value="" disabled>Select category</option>
           @for (cat of categories; track cat._id) {
           <option [value]="cat._id">{{ cat.name }}</option>
           }
         </select>
-        <form-err-messages
-          [form]="carOfferForm"
-          field="category"
-          [messages]="errorMessages['category']!"
-        ></form-err-messages>
+        <form-err-messages [form]="carOfferForm" field="category" [messages]="errorMessages['category']!"></form-err-messages>
       </div>
-
-      <div class="form-group">
-        <label for="gearbox">Gearbox *</label>
-        <select
-          id="gearbox"
-          formControlName="gearbox"
-          gearbox
-          [class.valid]="isValid('gearbox')"
-          [class.invalid]="isInvalid('gearbox')"
-        >
-          <option value="manual">Manual</option>
-          <option value="automatic">Automatic</option>
-        </select>
-        <form-err-messages
-          [form]="carOfferForm"
-          field="gearbox"
-          [messages]="errorMessages['gearbox']!"
-        ></form-err-messages>
+      <div class="field">
+        <label for="year">Year</label>
+        <input id="year" type="number" formControlName="year"
+          [class.invalid]="isInvalid('year')" [class.valid]="isValid('year')" />
+        <form-err-messages [form]="carOfferForm" field="year" [messages]="errorMessages['year']!"></form-err-messages>
       </div>
-
-      <div class="form-group form-group--span">
-        <label for="description">Description *</label>
-        <textarea
-          id="description"
-          rows="5"
-          formControlName="description"
-          [class.invalid]="isInvalid('description')"
-          [class.valid]="isValid('description')"
-        ></textarea>
-        <form-err-messages
-          [form]="carOfferForm"
-          field="description"
-          [messages]="errorMessages['description']!"
-        ></form-err-messages>
+      <div class="field field--span">
+        <span class="label">Gearbox</span>
+        <div class="segmented" role="radiogroup" aria-label="Gearbox">
+          <label><input type="radio" formControlName="gearbox" value="manual" /><span>Manual</span></label>
+          <label><input type="radio" formControlName="gearbox" value="automatic" /><span>Automatic</span></label>
+        </div>
       </div>
-
-      <app-car-offer-images
-        [mainImage]="carOfferForm.controls.mainImage"
-        [images]="images"
-        (uploadingChange)="isUploading = $event"
-      />
     </div>
+  </section>
 
-    <button type="submit" [disabled]="carOfferForm.invalid || isLoading || isUploading">
+  <section class="ah-surface fs">
+    <header class="fs__head">
+      <span class="fs__num">3</span>
+      <div>
+        <h2>Price & details</h2>
+        <p>Be accurate: honest listings get more replies.</p>
+      </div>
+    </header>
+    <div class="grid">
+      <div class="field">
+        <label for="price">Price</label>
+        <div class="affix">
+          <span>€</span>
+          <input id="price" type="number" formControlName="price"
+            [class.invalid]="isInvalid('price')" [class.valid]="isValid('price')" />
+        </div>
+        <form-err-messages [form]="carOfferForm" field="price" [messages]="errorMessages['price']!"></form-err-messages>
+      </div>
+      <div class="field">
+        <label for="mileage">Mileage</label>
+        <div class="affix affix--end">
+          <input id="mileage" type="number" formControlName="mileage"
+            [class.invalid]="isInvalid('mileage')" [class.valid]="isValid('mileage')" />
+          <span>km</span>
+        </div>
+        <form-err-messages [form]="carOfferForm" field="mileage" [messages]="errorMessages['mileage']!"></form-err-messages>
+      </div>
+      <div class="field field--span">
+        <label for="region">Region</label>
+        <input id="region" type="text" formControlName="region" placeholder="e.g. Sofia"
+          [class.invalid]="isInvalid('region')" [class.valid]="isValid('region')" />
+        <form-err-messages [form]="carOfferForm" field="region" [messages]="errorMessages['region']!"></form-err-messages>
+      </div>
+      <div class="field field--span">
+        <label for="description">Description</label>
+        <textarea id="description" rows="6" formControlName="description"
+          placeholder="Condition, service history, extras…"
+          [class.invalid]="isInvalid('description')" [class.valid]="isValid('description')"></textarea>
+        <span class="counter">{{ carOfferForm.controls.description.value.length }} / 1500</span>
+        <form-err-messages [form]="carOfferForm" field="description" [messages]="errorMessages['description']!"></form-err-messages>
+      </div>
+    </div>
+  </section>
+
+  <div class="actions">
+    <a class="ah-btn ah-btn--light" routerLink="/car-offers/mine">Cancel</a>
+    <button type="submit" class="ah-btn ah-btn--primary" [disabled]="carOfferForm.invalid || isLoading || isUploading">
       @if (isLoading) {
-      <mat-progress-spinner class="inline-spinner" diameter="20" mode="indeterminate" [strokeWidth]="3" />
-      } @else { Create }
+      <mat-progress-spinner diameter="20" mode="indeterminate" [strokeWidth]="3" />
+      } @else if (isUploading) { Uploading photos… } @else {
+      <mat-icon>check</mat-icon> Publish offer }
     </button>
-  </form>
-</div>
+  </div>
+</form>

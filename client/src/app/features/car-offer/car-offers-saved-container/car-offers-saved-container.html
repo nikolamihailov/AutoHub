@@ -1,27 +1,31 @@
-<div class="container">
-  <div class="car-offers-list-wrapper">
-    <div class="car-offers-list" [@listAnimation]>
-      @for (offer of savedOffers; track offer._id) {
-      <div class="car-offer-card" [@cardAnimation]>
-        <app-car-offer-card [offer]="offer"></app-car-offer-card>
-        <button mat-icon-button color="warn" (click)="removeFromSaved(offer._id)" aria-label="Remove from saved">
-          Remove
-          <mat-icon>favorite</mat-icon>
-        </button>
-      </div>
-      } @empty { @if (!isLoading && !initialLoad) {
-      <h3 class="car-offers-no-results">No saved offers found</h3>
-      } }
-    </div>
+@if (savedOffers.length) {
+<div class="ah-offer-grid" [@listAnimation]>
+  @for (offer of savedOffers; track offer._id) {
+  <div [@cardAnimation]>
+    <app-car-offer-card [offer]="offer">
+      <button
+        cardAction
+        type="button"
+        class="unsave"
+        (click)="removeFromSaved(offer._id)"
+        aria-label="Remove from saved"
+        title="Remove from saved"
+      >
+        <mat-icon>favorite</mat-icon>
+      </button>
+    </app-car-offer-card>
   </div>
-
-  @if (isLoading) {
-  <mat-progress-spinner
-    diameter="100"
-    mode="indeterminate"
-    color="primary"
-    class="inline-spinner"
-    [strokeWidth]="5"
-  ></mat-progress-spinner>
   }
 </div>
+} @else if (!isLoading && !initialLoad) {
+<div class="ah-empty">
+  <mat-icon>favorite_border</mat-icon>
+  <h3>No saved offers yet</h3>
+  <p>Tap the heart on any offer to keep it here.</p>
+  <a routerLink="/car-offers" class="ah-btn ah-btn--primary">Browse car offers</a>
+</div>
+} @if (isLoading) {
+<div class="ah-loading">
+  <mat-progress-spinner diameter="48" mode="indeterminate" [strokeWidth]="4"></mat-progress-spinner>
+</div>
+}

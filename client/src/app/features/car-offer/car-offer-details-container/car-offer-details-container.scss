@@ -1,269 +1,292 @@
-.details-wrapper {
-  position: relative;
-  max-width: 1100px;
-  margin: 2rem auto;
-  padding: 0 1rem;
-}
-
-.error {
-  display: grid;
-  place-items: center;
-  min-height: 40vh;
-  color: #0f172a;
-}
-
-.top-grid {
-  display: grid;
-  grid-template-columns: 2fr 1fr;
-  gap: 1.25rem;
-}
-
-.gallery {
-  position: relative;
-  display: grid;
-}
-
-.viewer {
-  position: relative;
-  background: #f4f6f8;
-  border-radius: 12px;
-  overflow: hidden;
-  aspect-ratio: 16 / 9;
-}
-
-.hero {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.hero.default {
+:host {
   display: block;
 }
 
-.price-badge {
-  position: absolute;
-  right: 0.75rem;
-  bottom: 0.75rem;
-  background: #fff;
-  border: 2px solid #3b82f6;
-  border-radius: 12px;
-  padding: 0.25rem 0.6rem;
-  line-height: 1.05;
-  text-align: right;
-  box-shadow: 0 2px 8px #0002;
+.head-text {
+  min-width: 0;
+}
 
-  .eur {
-    font-size: 2.5rem;
-    font-weight: 700;
+.sold {
+  font-weight: 700;
+  color: var(--c-danger);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 34rem;
+  align-items: start;
+  gap: 2.4rem;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 2.4rem;
+  min-width: 0;
+}
+
+// ---- Gallery ---------------------------------------------------------------
+.viewer {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: #0f172a;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
+}
+
+.nav {
+  position: absolute;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 4.4rem;
+  height: 4.4rem;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: var(--shadow);
+  color: var(--c-ink);
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: background 0.2s, transform 0.2s;
+
+  &:hover {
+    background: #fff;
+    transform: translateY(-50%) scale(1.06);
+  }
+  &.prev {
+    left: 1.6rem;
+  }
+  &.next {
+    right: 1.6rem;
+  }
+}
+
+.counter {
+  position: absolute;
+  right: 1.6rem;
+  bottom: 1.6rem;
+  padding: 0.3rem 1.2rem;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.7);
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #fff;
 }
 
 .thumbs {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(100px, 200px);
-  gap: 0.5rem;
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.2rem;
   overflow-x: auto;
-  padding-bottom: 0.25rem;
+  padding-bottom: 0.4rem;
 }
 
 .thumb {
-  border-radius: 8px;
+  flex: 0 0 11rem;
+  height: 7.4rem;
+  padding: 0;
   overflow: hidden;
-  display: block;
-  background: #fff;
-  box-shadow: 0 1px 4px #0001;
-  border: 6px solid transparent;
+  border: 2px solid transparent;
+  border-radius: var(--radius-sm);
+  background: none;
+  opacity: 0.65;
+  cursor: pointer;
+  transition: opacity 0.2s, border-color 0.2s;
 
   img {
-    width: 200px;
-    height: 200px;
-    object-fit: cover;
     display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
-
   &:hover {
-    border: 6px solid #3b82f6;
+    opacity: 1;
   }
-
   &.selected {
-    border-color: #3b82f6;
+    border-color: var(--c-primary);
+    opacity: 1;
   }
 }
 
-@media (max-width: 600px) {
-  .details-wrapper {
-    padding: 0;
+// ---- Content blocks --------------------------------------------------------
+.block {
+  padding: 2.4rem;
+
+  h2 {
+    margin-bottom: 1.6rem;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--c-ink);
   }
-
-  .thumb {
-    border: 4px solid transparent;
-
-    img {
-      width: 100%;
-      height: 100%;
-    }
-
-    &:hover {
-      border: 4px solid #3b82f6;
-    }
-  }
-}
-
-.side {
-  display: grid;
-  align-content: start;
-  gap: 1rem;
-  background: #fff;
-  border: 1px solid #eef2f7;
-  border-radius: 10px;
-}
-
-.title {
-  line-height: 1.2;
-  margin-bottom: 1.6rem;
 }
 
 .specs {
   display: grid;
-  gap: 1rem;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
 }
 
 .spec {
-  display: grid;
-  grid-template-columns: 28px 1fr;
+  display: flex;
   align-items: center;
-  gap: 1rem;
-  padding: 0.6rem 0.75rem;
-  border-radius: 10px;
-  background: #f8fafc;
-  border: 1px solid #eef2f7;
+  gap: 1.2rem;
+  padding: 1.4rem;
+  border-radius: var(--radius);
+  background: var(--c-bg);
 }
 
-.spec-label {
-  font-size: 1.4rem;
-  color: #64748b;
-}
-.spec-value {
-  font-weight: 600;
-  color: #0f172a;
-}
-.icon {
-  font-size: 20px;
-  line-height: 1;
-}
-.card {
-  margin-top: 1.25rem;
-  padding: 1.6rem 3.2rem;
+.spec__icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: var(--radius-sm);
   background: #fff;
-  border: 1px solid #eef2f7;
-  border-radius: 12px;
-}
-.card.desc {
-  margin-top: 1.25rem;
-  padding: 1.6rem 3.2rem;
-  background: #fff;
-  border: 1px solid #eef2f7;
-  border-radius: 12px;
-
-  h2 {
-    margin: 0 0 0.5rem;
-  }
-
-  p {
-    margin: 0;
-    color: #1f2937;
-    white-space: pre-wrap;
-  }
+  color: var(--c-primary);
 }
 
-@media (max-width: 900px) {
-  .top-grid {
-    grid-template-columns: 1fr;
-  }
-  .viewer {
-    aspect-ratio: 4 / 3;
-  }
+.spec__label {
+  font-size: 1.25rem;
+  color: var(--c-muted);
 }
-.user-card {
-  margin-top: 2rem;
+
+.spec__value {
+  font-weight: 700;
+  color: var(--c-ink);
+}
+
+.description {
+  white-space: pre-line;
+  line-height: 1.8;
+}
+
+// ---- Sidebar ---------------------------------------------------------------
+.side {
+  position: sticky;
+  top: 9rem;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  gap: 0.75rem;
-  padding: 1.2rem;
-  align-self: center;
-
-  .avatar {
-    width: 125px;
-    height: 125px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 3px solid #3b82f6;
-  }
-
-  .user-info {
-    h3 {
-      margin: 0;
-      font-weight: 600;
-    }
-    .account-type,
-    .email {
-      color: #64748b;
-    }
-  }
-
-  button,
-  a {
-    text-decoration: none;
-    background-color: #3b82f6;
-    outline: none;
-    border: none;
-    display: flex;
-    align-items: center;
-    justify-content: space-evenly;
-    gap: 1.6rem;
-    color: white;
-    border-radius: 12px;
-    padding: 1rem 1.6rem;
-    font-weight: bold;
-    cursor: pointer;
-    font-size: 1.4rem;
-    max-width: 250px;
-
-    & mat-icon {
-      color: #ef4444;
-    }
-  }
+  gap: 1.6rem;
 }
 
-.spec mat-icon {
-  font-size: 20px;
-  color: #64748b;
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  padding: 2.4rem;
 }
 
-.details-loading {
+.panel__label {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--c-muted);
+}
+
+.panel__price {
+  font-size: 3.6rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--c-ink);
+  letter-spacing: -0.02em;
+}
+
+.save,
+.contact {
+  width: 100%;
+}
+
+.contact {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+}
+
+.seller__row {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  justify-content: center;
-  padding: 2rem 0;
-  color: #1976d2;
-  font-weight: 500;
+  gap: 1.4rem;
+
+  h3 {
+    font-size: 1.7rem;
+    color: var(--c-ink);
+  }
 }
 
-.details-wrapper,
-.card.desc,
-.desc {
-  min-width: 0;
+.seller__avatar {
+  width: 5.6rem;
+  height: 5.6rem;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid var(--c-border);
 }
 
-.desc p {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  word-break: break-word;
-  hyphens: auto;
+.seller__type {
+  display: inline-block;
+  margin-top: 0.2rem;
+  padding: 0.2rem 1rem;
+  border-radius: 999px;
+  background: var(--c-primary-50);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--c-primary);
+}
+
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--c-primary);
+  text-decoration: none;
+
+  .mat-icon {
+    font-size: 1.6rem;
+    width: 1.6rem;
+    height: 1.6rem;
+  }
+}
+
+@media (max-width: 960px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  // Flatten the main column so the price/seller panel sits right under the photos.
+  .main {
+    display: contents;
+  }
+  .gallery {
+    order: 1;
+  }
+  .side {
+    position: static;
+    order: 2;
+  }
+  .block {
+    order: 3;
+  }
+  .specs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 500px) {
+  .specs {
+    grid-template-columns: 1fr;
+  }
+  .nav {
+    width: 3.6rem;
+    height: 3.6rem;
+  }
 }

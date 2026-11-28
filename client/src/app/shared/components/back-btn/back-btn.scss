@@ -1,17 +1,29 @@
 .back-btn {
-  margin-bottom: 1rem;
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 4.4rem;
+  height: 4.4rem;
+  padding: 0;
   border-radius: 50%;
-  padding: 0.8rem;
-  outline: none;
-  border: none;
-  background-color: #046bc2;
-  color: #fff;
+  border: 1px solid var(--c-border);
+  background: #fff;
+  color: var(--c-ink);
+  box-shadow: var(--shadow-sm);
   cursor: pointer;
+  transition: color 0.2s, border-color 0.2s, transform 0.2s;
 
   position: absolute;
   top: 20px;
   left: 25px;
+
+  &:hover {
+    color: var(--c-primary);
+    border-color: var(--c-primary);
+    transform: translateX(-2px);
+  }
+
+  &.inline {
+    position: static;
+  }
 }

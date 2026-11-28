@@ -1,9 +1,29 @@
-<footer>
-    <h3>All rights reserved! &copy; {{ currentYear}}</h3>
-    <i>
-        Design:
-        <a href="https://github.com/nikolamihailov/" target="_blank" rel="noreferrer">
-            Nikola Mihaylov
-        </a>
-    </i>
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="footer__brand">
+      <a routerLink="/home" class="footer__logo"><mat-icon>directions_car</mat-icon>AutoHub</a>
+      <p>The simple way to buy and sell cars. Browse offers, save your favourites and reach sellers directly.</p>
+    </div>
+
+    <nav class="footer__col" aria-label="Explore">
+      <h4>Explore</h4>
+      <a routerLink="/car-offers">Car offers</a>
+      <a routerLink="/car-offers" [queryParams]="{ sort: 'price_asc' }">Best prices</a>
+      <a routerLink="/car-offers/saved">Saved offers</a>
+    </nav>
+
+    <nav class="footer__col" aria-label="Company">
+      <h4>Company</h4>
+      <a routerLink="/about">About us</a>
+      <a routerLink="/contacts">Contacts</a>
+    </nav>
+  </div>
+
+  <div class="footer__bottom">
+    <span>&copy; {{ currentYear }} AutoHub. All rights reserved.</span>
+    <span>
+      Design by
+      <a href="https://github.com/nikolamihailov/" target="_blank" rel="noreferrer">Nikola Mihaylov</a>
+    </span>
+  </div>
 </footer>

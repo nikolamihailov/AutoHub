@@ -1,55 +1,83 @@
-<div class="container">
-  <div class="search-wrapper">
-    <mat-icon class="search-icon" aria-hidden="true">search</mat-icon>
-    <input
-      type="text"
-      id="search"
-      name="search"
-      [formControl]="searchControl"
-      placeholder="Search by brand or model.."
-    />
-    @if (searchControl.value) {
-    <button class="clear-btn" type="button" (click)="clearSearch()" aria-label="Clear search">
-      <mat-icon>close</mat-icon>
+<div class="filters ah-surface">
+  <div class="filters__row">
+    <label class="search">
+      <mat-icon aria-hidden="true">search</mat-icon>
+      <input
+        type="text"
+        id="search"
+        name="search"
+        [formControl]="searchControl"
+        placeholder="Search by brand or model…"
+        autocomplete="off"
+      />
+      @if (searchControl.value) {
+      <button class="search__clear" type="button" (click)="clearSearch()" aria-label="Clear search">
+        <mat-icon>close</mat-icon>
+      </button>
+      }
+    </label>
+
+    <label class="sort">
+      <mat-icon aria-hidden="true">swap_vert</mat-icon>
+      <select [value]="sortOption" (change)="onSortChange($any($event.target).value)" aria-label="Sort offers">
+        <option value="date_desc">Newest first</option>
+        <option value="date_asc">Oldest first</option>
+        <option value="price_asc">Price: low to high</option>
+        <option value="price_desc">Price: high to low</option>
+      </select>
+    </label>
+  </div>
+
+  @if (categories.length) {
+  <div class="chips" role="group" aria-label="Filter by category">
+    <button type="button" class="chip" [class.active]="!activeCategory" (click)="selectCategory('')">All</button>
+    @for (cat of categories; track cat._id) {
+    <button type="button" class="chip" [class.active]="activeCategory === cat.name" (click)="selectCategory(cat.name)">
+      @if (cat.categoryImage) {
+      <img [src]="cat.categoryImage" alt="" />
+      }
+      {{ cat.name }}
     </button>
     }
   </div>
-
-  <mat-form-field appearance="fill" class="sort-dropdown">
-    <mat-select [(value)]="sortOption" (valueChange)="onSortChange($event)" disableRipple>
-      <mat-option value="date_desc">Newest First</mat-option>
-      <mat-option value="date_asc">Oldest First</mat-option>
-      <mat-option value="price_asc">Price - Low to High</mat-option>
-      <mat-option value="price_desc">Price - High to Low</mat-option>
-    </mat-select>
-  </mat-form-field>
-
-  <div class="car-offers-list-wrapper">
-    <div
-      class="car-offers-list"
-      [@listAnimation]
-      infiniteScroll
-      [infiniteScrollDistance]="2"
-      [infiniteScrollThrottle]="100"
-      (scrolled)="onScroll()"
-    >
-      @for (carOffer of carOffers; track carOffer._id) {
-      <div class="car-offer-card" [@cardAnimation]>
-        <app-car-offer-card [offer]="carOffer"></app-car-offer-card>
-      </div>
-      }@empty { @if(!isLoading && !initialLoad){
-      <h3 class="car-offers-no-results">No results found</h3>
-      } }
-    </div>
-  </div>
-
-  @if (isLoading) {
-  <mat-progress-spinner
-    diameter="100"
-    mode="indeterminate"
-    color="primary"
-    class="inline-spinner"
-    [strokeWidth]="5"
-  ></mat-progress-spinner>
   }
 </div>
+
+<div class="results-bar">
+  @if (total !== null) {
+  <span
+    ><strong>{{ total }}</strong> {{ total === 1 ? 'offer' : 'offers' }} @if (activeCategory) { in
+    <strong>{{ activeCategory }}</strong> } @if (searchControl.value) { for “{{ searchControl.value }}” }</span
+  >
+  } @if (activeCategory || searchControl.value) {
+  <button type="button" class="reset" (click)="resetFilters()">Clear filters</button>
+  }
+</div>
+
+<div
+  class="ah-offer-grid"
+  [@listAnimation]
+  infiniteScroll
+  [infiniteScrollDistance]="2"
+  [infiniteScrollThrottle]="100"
+  (scrolled)="onScroll()"
+>
+  @for (carOffer of carOffers; track carOffer._id) {
+  <div [@cardAnimation]>
+    <app-car-offer-card [offer]="carOffer"></app-car-offer-card>
+  </div>
+  }
+</div>
+
+@if (!carOffers.length && !isLoading && !initialLoad) {
+<div class="ah-empty">
+  <mat-icon>search_off</mat-icon>
+  <h3>No offers match your filters</h3>
+  <p>Try a different search term or category.</p>
+  <button type="button" class="ah-btn ah-btn--light" (click)="resetFilters()">Clear filters</button>
+</div>
+} @if (isLoading) {
+<div class="ah-loading">
+  <mat-progress-spinner diameter="48" mode="indeterminate" [strokeWidth]="4"></mat-progress-spinner>
+</div>
+}

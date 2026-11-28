@@ -257,3 +257,199 @@ textarea {
   color: #fff;
   font-size: 1.4rem;
 }
+
+// ============================================================================
+// Design system (tokens + shared building blocks used by the redesigned pages)
+// ============================================================================
+:root {
+  --c-primary: #046bc2;
+  --c-primary-600: #035aa3;
+  --c-primary-50: #eaf3fc;
+  --c-ink: #0f172a;
+  --c-text: #334155;
+  --c-muted: #64748b;
+  --c-border: #e2e8f0;
+  --c-surface: #ffffff;
+  --c-bg: #f5f7fa;
+  --c-danger: #dc2626;
+  --c-success: #16a34a;
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 18px;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+  --shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.14);
+}
+
+body {
+  color: var(--c-text);
+  background: var(--c-bg);
+}
+
+// Page shell: <div class="ah-page"> <header class="ah-page-head">…</header> …
+.ah-page {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 3.2rem 2rem 6.4rem;
+}
+.ah-page--narrow {
+  max-width: 920px;
+}
+.ah-page-head {
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+  margin-bottom: 2.8rem;
+}
+.ah-page-title {
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--c-ink);
+  letter-spacing: -0.02em;
+}
+.ah-page-sub {
+  margin-top: 0.2rem;
+  font-size: 1.5rem;
+  color: var(--c-muted);
+}
+
+// Section heading: eyebrow + title (+ optional action on the right)
+.ah-section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.6rem;
+  margin-bottom: 2.4rem;
+}
+.ah-eyebrow {
+  display: block;
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--c-primary);
+}
+.ah-section-title {
+  font-size: 2.8rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--c-ink);
+  letter-spacing: -0.02em;
+}
+
+.ah-surface {
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+// Buttons usable on <a> and <button>
+.ah-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  height: 4.4rem;
+  padding: 0 2rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font: inherit;
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+
+  .mat-icon {
+    font-size: 2rem;
+    width: 2rem;
+    height: 2rem;
+  }
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+.ah-btn--primary {
+  background: var(--c-primary);
+  color: #fff;
+  &:hover:not(:disabled) {
+    background: var(--c-primary-600);
+    box-shadow: 0 6px 16px rgba(4, 107, 194, 0.3);
+  }
+}
+.ah-btn--light {
+  background: #fff;
+  color: var(--c-ink);
+  border-color: var(--c-border);
+  &:hover:not(:disabled) {
+    border-color: var(--c-primary);
+    color: var(--c-primary);
+  }
+}
+.ah-btn--ghost {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.4);
+  &:hover {
+    background: rgba(255, 255, 255, 0.22);
+  }
+}
+
+// Responsive grid of offer cards
+.ah-offer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 2.4rem;
+}
+
+.ah-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 6.4rem 2rem;
+  text-align: center;
+  color: var(--c-muted);
+
+  .mat-icon {
+    font-size: 4.8rem;
+    width: 4.8rem;
+    height: 4.8rem;
+    color: #cbd5e1;
+  }
+  h3 {
+    font-size: 2rem;
+    color: var(--c-ink);
+  }
+}
+
+.ah-loading {
+  display: flex;
+  justify-content: center;
+  padding: 4rem 0;
+}
+
+@media (max-width: 600px) {
+  .ah-page {
+    padding: 2rem 1.6rem 4.8rem;
+  }
+  .ah-page-title {
+    font-size: 2.4rem;
+  }
+  .ah-section-title {
+    font-size: 2.2rem;
+  }
+}
+
+// Legacy `button[type='submit']` rule above is as specific as .ah-btn; restore the pill shape.
+button.ah-btn[type='submit'] {
+  min-width: 0;
+  margin: 0;
+  padding: 0 2rem;
+  border-radius: 999px;
+}

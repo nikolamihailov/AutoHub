@@ -1,19 +1,31 @@
 <article class="card" [class.sold]="offer.status === 'sold'">
-  <a [routerLink]="['/car-offers/details', offer._id]">
-    <div class="image-wrap">
-      <img [src]="offer.mainImage" [alt]="offer.brand + ' ' + offer.model" />
-      <div class="price-badge">
-        <div class="bgn">€{{ offer.price }}</div>
-      </div>
+  <a class="card__link" [routerLink]="['/car-offers/details', offer._id]">
+    <div class="card__media">
+      <img [src]="offer.mainImage" [alt]="offer.brand + ' ' + offer.model" loading="lazy" />
+      @if (offer.status === 'sold') {
+      <span class="card__badge">Sold</span>
+      }
     </div>
 
-    <header class="title">{{ offer.brand }} {{ offer.model }}</header>
+    <div class="card__body">
+      <h3 class="card__title" [title]="offer.brand + ' ' + offer.model">{{ offer.brand }} {{ offer.model }}</h3>
+      <p class="card__price">{{ offer.price | currency : 'EUR' : 'symbol' : '1.0-0' }}</p>
 
-    <div class="meta">
-      <p>Mileage: {{ offer.mileage }} km</p>
-      <p>Year: {{ offer.year }}</p>
-      <p>Region: {{ offer.region }}</p>
-      <p class="date">Created: {{ offer.createdAt | date : 'dd-MM-yy HH:mm' }}</p>
+      <ul class="card__specs">
+        <li><mat-icon>calendar_today</mat-icon>{{ offer.year }}</li>
+        <li><mat-icon>speed</mat-icon>{{ offer.mileage | number }} km</li>
+        <li><mat-icon>settings</mat-icon>{{ offer.gearbox | titlecase }}</li>
+      </ul>
+
+      <footer class="card__foot">
+        <span><mat-icon>place</mat-icon>{{ offer.region }}</span>
+        @if (offer.createdAt) {
+        <span>{{ offer.createdAt | date : 'd MMM y' }}</span>
+        }
+      </footer>
     </div>
   </a>
+
+  <!-- Optional overlay action, e.g. <button cardAction>…</button> on the saved page -->
+  <div class="card__action"><ng-content select="[cardAction]" /></div>
 </article>

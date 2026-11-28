@@ -2,16 +2,15 @@ import { Component, DestroyRef, inject } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { MatSelectModule } from '@angular/material/select';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { InfiniteScrollDirective } from 'ngx-infinite-scroll';
 import { debounceTime, distinctUntilChanged, finalize } from 'rxjs';
 import { ToastrService } from 'ngx-toastr';
-import { CarOfferService } from '../../../core/services';
+import { CarOfferService, CategoryService } from '../../../core/services';
 import { CarOfferCard } from '../car-offer-card/car-offer-card';
 import { cardAnimation, listAnimation } from '../../../shared/constants';
-import { CarOffer } from '../../../models';
+import { CarOffer, Category } from '../../../models';
 
 @Component({
   selector: 'app-car-offer-container',
@@ -20,7 +19,6 @@ import { CarOffer } from '../../../models';
     MatProgressSpinnerModule,
     MatIconModule,
     ReactiveFormsModule,
-    MatSelectModule,
     CarOfferCard,
   ],
   templateUrl: './car-offer-container.html',
@@ -29,6 +27,7 @@ import { CarOffer } from '../../../models';
 })
 export class CarOfferContainer {
   private carOffersService = inject(CarOfferService);
+  private categoryService = inject(CategoryService);
   private destroyRef = inject(DestroyRef);
   private toast = inject(ToastrService);
   private router = inject(Router);
@@ -45,6 +44,11 @@ export class CarOfferContainer {
 
   protected sortOption = 'date_desc';
 
+  protected categories: Category[] = [];
+  protected activeCategory = '';
+  /** Total number of offers matching the current filters (null until loaded). */
+  protected total: number | null = null;
+
   ngOnInit(): void {
     const params = this.route.snapshot.queryParamMap;
     const searchFromUrl = params.get('search') || '';
@@ -52,6 +56,12 @@ export class CarOfferContainer {
     const sortFromUrl = params.get('sort') || this.sortOption;
 
     this.sortOption = sortFromUrl;
+    this.activeCategory = categoryFromUrl;
+
+    this.categoryService
+      .getAllCategories()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({ next: (cats) => (this.categories = cats ?? []) });
     this.searchControl.setValue(searchFromUrl, { emitEvent: false });
 
     this.searchControl.valueChanges
@@ -80,6 +90,7 @@ export class CarOfferContainer {
       const sort = qp.get('sort') || this.sortOption;
 
       if (sort !== this.sortOption) this.sortOption = sort;
+      this.activeCategory = cat;
 
       this.resetList();
       this.loadCarOffers(term, cat, sort);
@@ -108,6 +119,7 @@ export class CarOfferContainer {
           this.carOffers = [...this.carOffers, ...res.carOffers];
           this.page++;
           this.canLoadMore = this.page <= res.pageCount;
+          this.total = res.categoryCount ?? this.carOffers.length;
         },
         error: () => this.toast?.error?.('Failed to load car offers.'),
       });
@@ -147,6 +159,22 @@ export class CarOfferContainer {
     });
 
     this.loadCarOffers('', currentCategory, currentSort);
+  }
+
+  /** Category chips just update the URL; the queryParamMap subscription reloads. */
+  selectCategory(name: string) {
+    this.router.navigate([], {
+      queryParams: { category: name || null },
+      queryParamsHandling: 'merge',
+    });
+  }
+
+  resetFilters() {
+    this.searchControl.setValue('', { emitEvent: false });
+    this.router.navigate([], {
+      queryParams: { search: null, category: null },
+      queryParamsHandling: 'merge',
+    });
   }
 
   onScroll() {

@@ -2,7 +2,7 @@ import { Component, DestroyRef, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
 import { MatIconModule } from '@angular/material/icon';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
 import { ToastrService } from 'ngx-toastr';
 import { AuthService, UserService } from '../../../core/services';
@@ -12,7 +12,7 @@ import { CarOffer } from '../../../models';
 
 @Component({
   selector: 'app-car-offers-saved-container',
-  imports: [CarOfferCard, MatProgressSpinner, MatIconModule],
+  imports: [CarOfferCard, MatProgressSpinner, MatIconModule, RouterLink],
   templateUrl: './car-offers-saved-container.html',
   styleUrl: './car-offers-saved-container.scss',
   animations: [cardAnimation, listAnimation],

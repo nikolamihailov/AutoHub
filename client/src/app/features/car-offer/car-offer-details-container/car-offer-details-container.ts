@@ -1,6 +1,6 @@
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { DatePipe } from '@angular/common';
+import { CurrencyPipe, DatePipe, DecimalPipe, TitleCasePipe } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { Component, DestroyRef, inject } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -8,10 +8,11 @@ import { ToastrService } from 'ngx-toastr';
 import { finalize } from 'rxjs';
 import { CarOfferService, AuthService, UserService } from '../../../core/services';
 import { AccountType, CarOfferDetails } from '../../../models';
+import { BackBtn } from '../../../shared/components';
 
 @Component({
   selector: 'app-car-offer-details-container',
-  imports: [MatProgressSpinnerModule, DatePipe, MatIconModule, RouterLink],
+  imports: [MatProgressSpinnerModule, DatePipe, CurrencyPipe, DecimalPipe, TitleCasePipe, MatIconModule, RouterLink, BackBtn],
   templateUrl: './car-offer-details-container.html',
   styleUrl: './car-offer-details-container.scss',
 })
@@ -39,6 +40,22 @@ export class CarOfferDetailsContainer {
     [AccountType.DEALERSHIP]: 'Dealership',
     [AccountType.PRIVATE_ACCOUNT]: 'Private',
   };
+
+  /** Main image followed by the gallery images. */
+  get allImages(): string[] {
+    return this.carOffer ? [this.carOffer.mainImage, ...(this.carOffer.images ?? [])] : [];
+  }
+
+  get selectedIndex(): number {
+    return Math.max(this.allImages.indexOf(this.selectedImage ?? ''), 0);
+  }
+
+  /** Move through the gallery, wrapping around at both ends. */
+  step(delta: number) {
+    const imgs = this.allImages;
+    if (imgs.length < 2) return;
+    this.selectedImage = imgs[(this.selectedIndex + delta + imgs.length) % imgs.length];
+  }
 
   ngOnInit(): void {
     const id = this.route.snapshot.paramMap.get('id')!;

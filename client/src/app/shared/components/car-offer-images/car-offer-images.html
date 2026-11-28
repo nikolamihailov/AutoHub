@@ -1,57 +1,75 @@
-<div class="form-group">
-  <label for="mainImage">Main Image *</label>
-  <input id="mainImage" type="file" accept="image/*" hidden (change)="onMainSelected($event)" #mainInput />
+<input type="file" accept="image/*" class="file" (change)="onMainSelected($event)" #mainInput />
+<input type="file" accept="image/*" multiple class="file" (change)="onGallerySelected($event)" #galleryInput />
 
-  @if (mainImage().value) {
-  <div class="thumb thumb--main">
-    <img [src]="mainImage().value" alt="Main image preview" />
-    <button mat-icon-button type="button" (click)="removeMain()" aria-label="Remove main image">
-      <mat-icon>close</mat-icon>
-    </button>
+<!-- Main photo -->
+<div
+  class="main"
+  [class.filled]="mainImage().value"
+  [class.drag]="dragOver() === 'main'"
+  [class.invalid]="!mainImage().value && mainImage().touched && mainImage().invalid"
+  (dragover)="onDragOver($event, 'main')"
+  (dragleave)="dragOver.set(null)"
+  (drop)="onDrop($event, 'main')"
+>
+  @if (mainUploading()) {
+  <div class="main__state">
+    <mat-progress-spinner diameter="40" mode="indeterminate" [strokeWidth]="4" />
+    <span>Uploading…</span>
+  </div>
+  } @else if (mainImage().value) {
+  <img [src]="mainImage().value" alt="Main photo" />
+  <span class="badge"><mat-icon>star</mat-icon> Main photo</span>
+  <div class="main__actions">
+    <button type="button" (click)="mainInput.click()"><mat-icon>sync</mat-icon> Replace</button>
+    <button type="button" (click)="removeMain()"><mat-icon>delete_outline</mat-icon> Remove</button>
   </div>
   } @else {
-  <button
-    type="button"
-    class="drop-zone"
-    [class.invalid]="mainImage().touched && mainImage().invalid"
-    (click)="mainInput.click()"
-  >
-    <mat-icon>add_photo_alternate</mat-icon>
-    <span>Upload main image</span>
+  <button type="button" class="main__empty" (click)="mainInput.click()">
+    <span class="main__icon"><mat-icon>add_photo_alternate</mat-icon></span>
+    <strong>Add the main photo</strong>
+    <span>Drag & drop or <u>browse</u> · JPG, PNG, WebP or HEIC</span>
+    <small>This is the photo buyers see first in the listings.</small>
   </button>
-  @if (mainImage().touched && mainImage().hasError('required')) {
-  <p class="error">Main image is required.</p>
-  } }
+  }
+</div>
+@if (!mainImage().value && mainImage().touched && mainImage().hasError('required')) {
+<p class="error">A main photo is required.</p>
+}
+
+<!-- Gallery -->
+<div class="gallery-head">
+  <span>More photos</span>
+  <span class="count">{{ images().length }} / {{ maxGallery }}</span>
 </div>
 
-<div class="form-group form-group--span">
-  <label for="galleryImages">Gallery Images ({{ images().length }}/{{ maxGallery }})</label>
-  <input
-    id="galleryImages"
-    type="file"
-    accept="image/*"
-    multiple
-    hidden
-    (change)="onGallerySelected($event)"
-    #galleryInput
-  />
-
-  <div class="thumbs">
-    @for (ctrl of images().controls; let i = $index; track ctrl) {
-    <div class="thumb">
-      <img [src]="ctrl.value" alt="Gallery image {{ i + 1 }}" />
-      <button mat-icon-button type="button" (click)="removeImage(i)" aria-label="Remove image">
+<div
+  class="grid"
+  [class.drag]="dragOver() === 'gallery'"
+  (dragover)="onDragOver($event, 'gallery')"
+  (dragleave)="dragOver.set(null)"
+  (drop)="onDrop($event, 'gallery')"
+>
+  @for (ctrl of images().controls; let i = $index; track ctrl) {
+  <div class="tile">
+    <img [src]="ctrl.value" [alt]="'Photo ' + (i + 2)" />
+    <div class="tile__actions">
+      <button type="button" (click)="makeMain(i)" title="Make main photo" aria-label="Make main photo">
+        <mat-icon>star_outline</mat-icon>
+      </button>
+      <button type="button" (click)="removeImage(i)" title="Remove photo" aria-label="Remove photo">
         <mat-icon>close</mat-icon>
       </button>
     </div>
-    } @for (_ of [].constructor(pending()); track $index) {
-    <div class="thumb thumb--loading">
-      <mat-progress-spinner diameter="28" mode="indeterminate" [strokeWidth]="3" />
-    </div>
-    } @if (images().length + pending() < maxGallery) {
-    <button type="button" class="drop-zone drop-zone--small" (click)="galleryInput.click()">
-      <mat-icon>add</mat-icon>
-    </button>
-    }
   </div>
+  } @for (_ of [].constructor(galleryPending()); track $index) {
+  <div class="tile tile--loading">
+    <mat-progress-spinner diameter="28" mode="indeterminate" [strokeWidth]="3" />
+  </div>
+  } @if (images().length + galleryPending() < maxGallery) {
+  <button type="button" class="tile tile--add" (click)="galleryInput.click()">
+    <mat-icon>add</mat-icon>
+    <span>Add photos</span>
+  </button>
+  }
 </div>
+<p class="hint">Photos are resized and converted to WebP automatically before upload.</p>
