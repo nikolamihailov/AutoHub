@@ -36,3 +36,15 @@ and are used under the licences listed. All were resized and re-encoded to WebP;
 | 2022 Lamborghini Urus Green | gallery 1 | Alexander Migl | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Lamborghini_Urus_SE_DSC_9099.jpg) |
 | 2022 Lamborghini Urus Green | gallery 2 | Alexander Migl | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Lamborghini_Urus_SE_DSC_9100.jpg) |
 | 2022 Lamborghini Urus Green | gallery 3 | Alexander Migl | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Lamborghini_Urus_SE_DSC_9100_(cropped).jpg) |
+
+## Page banners
+
+Photos in `client/src/assets/images/`, resized and re-encoded to WebP.
+
+| Used on | File | Author | Licence | Source |
+|---|---|---|---|---|
+| Home hero | hero-road.webp | Deralpinbergsteiger | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Lavaux_highway_at_night_with_a_view_on_the_Swiss_alps.jpg) |
+| Login | login-interior.webp | Deerpeter | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Triumph_Spitfire_sports_car_cockpit.jpg) |
+| Register | register-carshow.webp | Corqe | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:2023_Denver_Auto_Show_Lamborghini_front_left_wheel.jpg) |
+| Profile cover | profile-road.webp | Aaron Burden aaronburden | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:Purple_road_(Unsplash).jpg) |
+| About header | about-classic.webp | Pedro Ribeiro Simões from Lisboa, Portugal | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Lancia_Stratos_(49817653007).jpg) |

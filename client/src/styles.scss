@@ -605,7 +605,12 @@ form.ah-form {
   padding: 4.8rem;
   color: #fff;
   background: linear-gradient(180deg, rgba(8, 15, 31, 0.15) 0%, rgba(8, 15, 31, 0.92) 75%),
-    url('/assets/bg-photo.jpg') center / cover no-repeat;
+    url('/assets/images/login-interior.webp') center / cover no-repeat;
+
+  &.ah-auth__brand--register {
+    background: linear-gradient(180deg, rgba(8, 15, 31, 0.1) 0%, rgba(8, 15, 31, 0.92) 75%),
+      url('/assets/images/register-carshow.webp') center / cover no-repeat;
+  }
 
   h2 {
     font-size: 3.2rem;
