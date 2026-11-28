@@ -164,7 +164,9 @@
   .filters__row {
     flex-direction: column;
   }
+  // In a column, `flex: 1` (basis 0) collapses the height; use the fixed 4.2rem instead.
+  .search,
   .sort {
-    flex-basis: auto;
+    flex: 0 0 auto;
   }
 }
