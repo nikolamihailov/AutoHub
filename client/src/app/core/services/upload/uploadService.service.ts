@@ -6,10 +6,20 @@ import { environment } from '../../../../environments/environments';
 
 export type ImageFolder = 'car-offers' | 'categories' | 'avatars';
 
+// Longest side per folder: car photos fill the gallery, the rest are thumbnails.
+const MAX_SIDE: Record<ImageFolder, number> = {
+  'car-offers': 1280,
+  categories: 512,
+  avatars: 400,
+};
+
 /**
- * Uploads an image to the API, which converts it to WebP and stores it in Vercel Blob.
- * The file is downscaled in the browser first so uploads stay well under the 4.5MB
- * Vercel request limit and are fast on mobile connections.
+ * Resizes and converts an image to WebP in the browser, then uploads it to the
+ * API, which stores it in Vercel Blob and returns its URL.
+ *
+ * The server has no image library (Vercel Services ships only a JS bundle, so
+ * native modules like sharp can't run), and the file is sent as base64 JSON
+ * because Vercel Services rejects raw binary bodies over ~1MB.
  */
 @Injectable({ providedIn: 'root' })
 export class UploadService {
@@ -17,17 +27,23 @@ export class UploadService {
   private BASE_URL = environment.BASE_URL;
 
   upload(file: File, folder: ImageFolder): Observable<string> {
-    return from(
-      imageCompression(file, { maxSizeMB: 1.5, maxWidthOrHeight: 1920, useWebWorker: true }),
-    ).pipe(
-      switchMap((compressed) => {
-        const body = new FormData();
-        body.append('image', compressed, file.name);
-        return this.http.post<{ url: string }>(`${this.BASE_URL}/uploads`, body, {
-          params: { folder },
-        });
-      }),
+    return from(this.toWebpBase64(file, folder)).pipe(
+      switchMap((data) =>
+        this.http.post<{ url: string }>(`${this.BASE_URL}/uploads`, { data }, { params: { folder } }),
+      ),
       map((res) => res.url),
     );
+  }
+
+  private async toWebpBase64(file: File, folder: ImageFolder): Promise<string> {
+    const webp = await imageCompression(file, {
+      fileType: 'image/webp',
+      maxWidthOrHeight: MAX_SIDE[folder],
+      initialQuality: 0.75,
+      maxSizeMB: 1,
+      useWebWorker: true,
+    });
+    const dataUrl = await imageCompression.getDataUrlFromFile(webp);
+    return dataUrl.slice(dataUrl.indexOf(',') + 1);
   }
 }

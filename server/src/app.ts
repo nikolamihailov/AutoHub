@@ -1,7 +1,6 @@
 import express from 'express';
 import mongoose from 'mongoose';
 import { connectDb } from './config/db';
-import { loadSharp } from './utils/blob';
 import { cors } from './middlewares/cors';
 import { router } from './routes';
 
@@ -12,8 +11,8 @@ import { router } from './routes';
 export const createApp = () => {
   const app = express();
 
-  // Images are uploaded as multipart via /uploads, so JSON bodies stay small.
-  app.use(express.json({ limit: '1mb' }));
+  // Uploads arrive as base64 JSON (see uploadController), hence the 3mb limit.
+  app.use(express.json({ limit: '3mb' }));
   app.use(express.urlencoded({ extended: true, limit: '1mb' }));
   app.use(cors());
 
@@ -37,14 +36,9 @@ export const createApp = () => {
       await connectDb();
       await mongoose.connection.db!.admin().ping();
     });
-    const images = await check(() =>
-      loadSharp()({ create: { width: 1, height: 1, channels: 3, background: '#000' } })
-        .webp()
-        .toBuffer()
-    );
     const blob = process.env.BLOB_READ_WRITE_TOKEN ? 'ok' : 'error: BLOB_READ_WRITE_TOKEN not set';
-    const ok = [db, images, blob].every((s) => s === 'ok');
-    res.status(ok ? 200 : 500).json({ db, images, blob });
+    const ok = [db, blob].every((s) => s === 'ok');
+    res.status(ok ? 200 : 500).json({ db, blob });
   });
 
   // On Vercel the API is served under /api on the same domain as the client

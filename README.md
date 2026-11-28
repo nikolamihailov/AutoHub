@@ -129,7 +129,9 @@ The app is deployed as **one Vercel project** with two services, configured in t
 Environment variables (Project → Settings → Environment Variables):
 `MONGO_DB_URL_SEC`, `DB_NAME`, `JWT_SECRET`, and `BLOB_READ_WRITE_TOKEN` (added automatically when a Blob store is connected).
 
-- All images (car offers, categories, avatars) are uploaded through `POST /api/uploads`, converted to WebP
+- The server is bundled with esbuild into `server/dist/vercel.cjs` (loaded by `server/index.cjs`), because Vercel
+  Services ships the function without node_modules. Keep the server free of native modules (no sharp/bcrypt).
+- Images are resized and converted to WebP in the browser, sent to `POST /api/uploads` as base64 JSON
   and stored in Vercel Blob. The DB only accepts Blob URLs for image fields.
 - MongoDB Atlas must allow connections from Vercel (Network Access → `0.0.0.0/0`).
 - `server/scripts/migrate-images-to-blob.ts` moved the existing images to Blob (see `IMAGE_CREDITS.md`).

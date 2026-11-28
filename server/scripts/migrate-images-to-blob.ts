@@ -18,7 +18,23 @@ import fs from 'fs';
 import path from 'path';
 import dotenv from 'dotenv';
 import mongoose from 'mongoose';
-import { ImageFolder, isBlobUrl, uploadImage } from '../src/utils/blob';
+import sharp from 'sharp'; // devDependency: this script runs locally, not on Vercel
+import { ImageFolder, isBlobUrl, uploadWebp } from '../src/utils/blob';
+
+const SIZES: Record<ImageFolder, { width: number; height: number; fit: 'inside' | 'cover' }> = {
+  'car-offers': { width: 1280, height: 960, fit: 'inside' },
+  categories: { width: 512, height: 512, fit: 'inside' },
+  avatars: { width: 400, height: 400, fit: 'cover' },
+};
+const uploadImage = async (input: Buffer, folder: ImageFolder) => {
+  const { width, height, fit } = SIZES[folder];
+  const webp = await sharp(input, { failOn: 'error' })
+    .rotate()
+    .resize({ width, height, fit, withoutEnlargement: true })
+    .webp({ quality: 75, effort: 5 })
+    .toBuffer();
+  return uploadWebp(webp, folder);
+};
 
 dotenv.config({ path: path.join(__dirname, '..', '.env') });
 

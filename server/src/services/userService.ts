@@ -1,7 +1,7 @@
 import dotenv from 'dotenv';
 import mongoose from 'mongoose';
 import { jwt } from '../utils/jwt';
-import bcrypt from 'bcrypt';
+import bcrypt from 'bcryptjs';
 import { Role, User, UserI } from '../models/User.model';
 import { Sort } from '../enums/Sort.enum';
 import { CarOffer } from '../models/Car-offer.model';
