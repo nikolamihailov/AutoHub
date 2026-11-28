@@ -103,8 +103,8 @@ li {
 .mobile-list {
   display: grid;
   padding-left: 2.25rem;
-  gap: 0.25rem;
-  margin: 0.25rem 0 0.5rem;
+  gap: 0;
+  margin: 0 0 0.25rem;
 
   a {
     color: var(--c-text);
@@ -116,7 +116,7 @@ li {
   display: grid;
   grid-template-columns: 1fr 28px;
   align-items: center;
-  padding: 0.5rem 0.75rem;
+  padding: 0.4rem 0.75rem;
   border-radius: 8px;
   text-decoration: none;
 }

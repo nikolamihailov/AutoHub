@@ -57,6 +57,13 @@ header {
 :host ::ng-deep .mat-drawer-inner-container {
   overflow-x: hidden !important;
   overflow-y: auto !important;
+  // Keep it scrollable on short screens, but never show a scrollbar.
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 .mat-drawer {
