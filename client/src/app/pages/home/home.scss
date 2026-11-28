@@ -9,14 +9,40 @@
   min-height: 52rem;
   padding: 8rem 2rem;
   color: #fff;
-  background: linear-gradient(100deg, rgba(8, 15, 31, 0.92) 0%, rgba(8, 15, 31, 0.75) 45%, rgba(4, 107, 194, 0.35) 100%),
-    url('/assets/images/hero-road.webp') center / cover no-repeat;
+  overflow: hidden;
+  background: radial-gradient(60rem 40rem at 85% 30%, rgba(4, 107, 194, 0.45), transparent 70%),
+    linear-gradient(135deg, #0b1220 0%, #0f1d38 100%);
 }
 
 .hero__inner {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  align-items: center;
+  gap: 5.6rem;
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
+}
+
+.hero__content {
+  min-width: 0;
+}
+
+// Car photo as a large rounded card on the right
+.hero__media {
+  margin: 0;
+  overflow: hidden;
+  border-radius: 24px;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
+  transform: rotate(1.5deg);
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
 }
 
 .hero__eyebrow {
@@ -188,58 +214,6 @@
 }
 
 // Override the old global blue panel body for this page.
-// FAQ panels: solid white cards in every state (Material's default surface
-// matched the page background, so collapsed panels looked empty).
-::ng-deep .faq .mat-expansion-panel {
-  --mat-expansion-container-background-color: #fff;
-  --mat-expansion-header-hover-state-layer-color: transparent;
-  --mat-expansion-header-focus-state-layer-color: transparent;
-
-  margin-bottom: 1.2rem;
-  overflow: hidden;
-  border: 1px solid var(--c-border);
-  border-radius: var(--radius) !important;
-  background: #fff !important;
-  box-shadow: var(--shadow-sm) !important;
-  transition: border-color 0.2s, box-shadow 0.2s;
-
-  &:hover {
-    border-color: #cbd5e1;
-  }
-  &.mat-expanded {
-    border-color: var(--c-primary);
-    box-shadow: 0 0 0 3px var(--c-primary-50) !important;
-  }
-
-  .mat-expansion-panel-header,
-  .mat-expansion-panel-header:hover,
-  .mat-expansion-panel-header.mat-expanded:focus,
-  .mat-expansion-panel-header.cdk-keyboard-focused {
-    height: auto;
-    min-height: 6.4rem;
-    padding: 0 2.4rem;
-    background: #fff !important;
-  }
-
-  .mat-expansion-panel-header-title {
-    font-size: 1.6rem;
-    font-weight: 700;
-    color: var(--c-ink);
-  }
-  &.mat-expanded .mat-expansion-panel-header-title,
-  &.mat-expanded .mat-expansion-indicator::after {
-    color: var(--c-primary);
-  }
-
-  .mat-expansion-panel-body {
-    padding: 0 2.4rem 2rem !important;
-    background: #fff !important;
-    color: var(--c-muted);
-    font-size: 1.5rem;
-    line-height: 1.7;
-  }
-}
-
 .cta {
   display: flex;
   align-items: center;
@@ -260,10 +234,20 @@
   }
 }
 
+@media (max-width: 960px) {
+  .hero__inner {
+    grid-template-columns: 1fr;
+    gap: 4rem;
+  }
+  .hero__media {
+    transform: none;
+  }
+}
+
 @media (max-width: 600px) {
   .hero {
     min-height: auto;
-    padding: 5.6rem 1.6rem;
+    padding: 4.8rem 1.6rem 5.6rem;
   }
   .hero__search .ah-btn {
     padding: 0 1.4rem;

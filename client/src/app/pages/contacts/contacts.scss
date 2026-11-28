@@ -5,7 +5,7 @@
 .layout {
   display: grid;
   grid-template-columns: 36rem 1fr;
-  align-items: start;
+  align-items: stretch; // contact cards and form share the same height
   gap: 2.4rem;
 }
 
@@ -16,6 +16,7 @@
 }
 
 .channel {
+  flex: 1; // cards grow evenly to fill the column
   display: flex;
   align-items: center;
   gap: 1.4rem;
