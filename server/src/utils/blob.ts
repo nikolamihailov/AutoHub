@@ -1,6 +1,14 @@
 import { randomUUID } from 'crypto';
-import sharp from 'sharp';
+import type Sharp from 'sharp';
 import { put, del } from '@vercel/blob';
+
+// sharp is a native module. Load it lazily so a problem with its binaries can
+// only break image uploads, never the whole API at startup.
+let sharpModule: typeof Sharp | null = null;
+export const loadSharp = (): typeof Sharp => {
+  if (!sharpModule) sharpModule = require('sharp') as typeof Sharp;
+  return sharpModule;
+};
 
 export type ImageFolder = 'car-offers' | 'categories' | 'avatars';
 export const IMAGE_FOLDERS: ImageFolder[] = ['car-offers', 'categories', 'avatars'];
@@ -20,7 +28,7 @@ export const isBlobUrl = (v: unknown) => typeof v === 'string' && BLOB_URL_RE.te
 /** Re-encodes any input image to an optimised WebP. */
 export const toWebp = (input: Buffer, folder: ImageFolder) => {
   const { width, height, fit } = SIZES[folder];
-  return sharp(input, { failOn: 'error' })
+  return loadSharp()(input, { failOn: 'error' })
     .rotate() // respect EXIF orientation before metadata is stripped
     .resize({ width, height, fit, withoutEnlargement: true })
     .webp({ quality: 75, effort: 5 })
