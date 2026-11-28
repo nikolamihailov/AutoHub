@@ -14,10 +14,15 @@ export const createApp = () => {
   app.use(express.urlencoded({ extended: true, limit: '1mb' }));
   app.use(cors());
 
-  app.get('/', (_, res) => {
+  const health = (_: express.Request, res: express.Response) => {
     res.send('working');
-  });
+  };
+  app.get('/', health);
+  app.get('/api', health);
 
+  // On Vercel the API is served under /api on the same domain as the client
+  // (see root vercel.json). The root mount keeps local dev URLs working.
+  app.use('/api', router);
   app.use(router);
 
   return app;

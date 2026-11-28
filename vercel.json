@@ -1,0 +1,22 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "client": {
+      "root": "client/",
+      "framework": "angular",
+      "buildCommand": "npm run build",
+      "outputDirectory": "dist/autohub/browser"
+    },
+    "server": {
+      "root": "server/",
+      "framework": "express",
+      "buildCommand": "npm run build",
+      "entrypoint": "index.cjs"
+    }
+  },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": { "service": "server" } },
+    { "source": "/api", "destination": { "service": "server" } },
+    { "source": "/(.*)", "destination": { "service": "client" } }
+  ]
+}

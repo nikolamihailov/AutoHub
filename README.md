@@ -121,15 +121,15 @@ npm run start
 
 ## ☁️ Deployment (Vercel)
 
-Both apps are deployed to Vercel as two projects from this repository:
+The app is deployed as **one Vercel project** with two services, configured in the root `vercel.json`:
 
-| Project | Root Directory | Environment variables |
-|---|---|---|
-| API | `server` | `MONGO_DB_URL_SEC`, `DB_NAME`, `JWT_SECRET`, `BLOB_READ_WRITE_TOKEN` (added automatically when a Blob store is connected) |
-| Web | `client` | `API_URL` – the URL of the API project, e.g. `https://autohub-api.vercel.app` |
+- `client` (Angular) serves every path, with an SPA fallback to `index.html`
+- `server` (Express) serves `/api/*`, so the client calls the API on the same domain (`BASE_URL = /api`)
 
-- The API runs as a single serverless function (`server/api/index.ts`), routing is done by Express.
-- All images (car offers, categories, avatars) are uploaded through `POST /uploads`, converted to WebP
+Environment variables (Project → Settings → Environment Variables):
+`MONGO_DB_URL_SEC`, `DB_NAME`, `JWT_SECRET`, and `BLOB_READ_WRITE_TOKEN` (added automatically when a Blob store is connected).
+
+- All images (car offers, categories, avatars) are uploaded through `POST /api/uploads`, converted to WebP
   and stored in Vercel Blob. The DB only accepts Blob URLs for image fields.
 - MongoDB Atlas must allow connections from Vercel (Network Access → `0.0.0.0/0`).
 - `server/scripts/migrate-images-to-blob.ts` moved the existing images to Blob (see `IMAGE_CREDITS.md`).
