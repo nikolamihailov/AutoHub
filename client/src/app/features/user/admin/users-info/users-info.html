@@ -1,53 +1,46 @@
-<div class="container">
-  <div class="search-wrapper">
-    <mat-icon class="search-icon" aria-hidden="true">search</mat-icon>
-    <input type="text" id="search" name="search" [formControl]="searchControl" placeholder="Search by name..." />
+<div class="ah-toolbar ah-surface">
+  <label class="ah-search">
+    <mat-icon aria-hidden="true">search</mat-icon>
+    <input type="text" [formControl]="searchControl" placeholder="Search by name…" autocomplete="off" />
     @if (searchControl.value) {
-    <button class="clear-btn" type="button" (click)="clearSearch()" aria-label="Clear search">
+    <button class="ah-search__clear" type="button" (click)="clearSearch()" aria-label="Clear search">
       <mat-icon>close</mat-icon>
     </button>
     }
-  </div>
-
-  <mat-form-field appearance="fill" class="sort-dropdown">
-    <mat-select [(value)]="sortOrder" (valueChange)="onSortChange($event)" disableRipple [placeholder]="'Sort by name'">
-      <mat-option value="asc">Name - Asc</mat-option>
-      <mat-option value="desc">Name - Desc</mat-option>
-    </mat-select>
-  </mat-form-field>
-
-  <div class="user-list-wrapper">
-    <div
-      class="user-list"
-      [@listAnimation]
-      infiniteScroll
-      [infiniteScrollDistance]="2"
-      [infiniteScrollThrottle]="100"
-      (scrolled)="onScroll()"
-    >
-      @for (user of users; track user._id) {
-      <div class="user-card" [@cardAnimation]>
-        <img class="avatar" [src]="user.avatar || 'assets/avatar.png'" alt="{{ user.firstName }}'s avatar" />
-        <div class="user-info">
-          <div class="role">{{ user.role }}</div>
-          <div class="name">{{ user.firstName }} {{ user.lastName }}</div>
-          <div class="email">{{ user.email }}</div>
-        </div>
-        <mat-icon style="color: rgb(219, 0, 0); cursor: pointer" (click)="confirmDelete(user)">delete</mat-icon>
-      </div>
-      } @empty { @if(!isLoading && !initialLoad){
-      <h3 class="user-no-results">No results found</h3>
-      } }
-    </div>
-  </div>
-
-  @if (isLoading) {
-  <mat-progress-spinner
-    diameter="100"
-    mode="indeterminate"
-    color="primary"
-    class="inline-spinner"
-    [strokeWidth]="5"
-  ></mat-progress-spinner>
-  }
+  </label>
+  <label class="ah-select">
+    <mat-icon aria-hidden="true">swap_vert</mat-icon>
+    <select [value]="sortOrder" (change)="onSortChange($any($event.target).value)" aria-label="Sort">
+      <option value="asc">Name: A to Z</option>
+      <option value="desc">Name: Z to A</option>
+    </select>
+  </label>
 </div>
+
+<div class="list ah-surface" [@listAnimation] infiniteScroll
+  [infiniteScrollDistance]="2"
+  [infiniteScrollThrottle]="100"
+  (scrolled)="onScroll()">
+  @for (user of users; track user._id) {
+  <div class="row" [@cardAnimation]>
+    <img class="avatar" [src]="user.avatar || 'assets/avatar.png'" [alt]="user.firstName + ' ' + user.lastName" />
+    <div class="who">
+      <strong>{{ user.firstName }} {{ user.lastName }}</strong>
+      <span>{{ user.email }}</span>
+    </div>
+    <span class="badge" [class.badge--dark]="user.role === 'admin'">{{ user.role }}</span>
+    <button type="button" class="ah-icon-btn ah-icon-btn--danger" (click)="confirmDelete(user)" title="Delete user"
+      [attr.aria-label]="'Delete ' + user.firstName">
+      <mat-icon>delete_outline</mat-icon>
+    </button>
+  </div>
+  } @empty { @if (!isLoading && !initialLoad) {
+  <div class="ah-empty"><mat-icon>person_search</mat-icon><h3>No users found</h3></div>
+  } }
+</div>
+
+@if (isLoading) {
+<div class="ah-loading">
+  <mat-progress-spinner diameter="48" mode="indeterminate" [strokeWidth]="4"></mat-progress-spinner>
+</div>
+}

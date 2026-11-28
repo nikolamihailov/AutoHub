@@ -1,7 +1,6 @@
-<div class="login-form-wrapper">
-  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+  <form class="ah-form" [formGroup]="loginForm" (ngSubmit)="onSubmit()">
     <div class="form-group">
-      <label for="email">Email *</label>
+      <label for="email">Email</label>
       <input
         type="email"
         id="email"
@@ -14,7 +13,7 @@
     </div>
 
     <div class="form-group">
-      <label for="password">Password *</label>
+      <label for="password">Password</label>
       <div class="input-wrapper">
         <input
           [type]="showPassword ? 'text' : 'password'"
@@ -48,9 +47,8 @@
         class="inline-spinner"
         [strokeWidth]="3"
       ></mat-progress-spinner>
-      } @else { Login }
+      } @else { Log in }
     </button>
 
-    <p>Don't have an account? <a routerLink="/register">Register</a></p>
+    <p class="ah-form__foot">Don't have an account? <a routerLink="/register">Create one</a></p>
   </form>
-</div>

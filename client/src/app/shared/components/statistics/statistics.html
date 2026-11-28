@@ -1,24 +1,24 @@
-<div class="stats">
-  @if (isLoading()) {
-  <div class="stats-loading">
-    <mat-progress-spinner
-      diameter="100"
-      mode="indeterminate"
-      color="primary"
-      class="inline-spinner"
-      [strokeWidth]="5"
-    ></mat-progress-spinner>
-  </div>
-  } @else if (error()) {
-  <p class="error">{{ error() }}</p>
-  } @else {
-  <div class="card">
-    <div class="number">{{ usersCount() | number }}</div>
-    <div class="label">Clients</div>
-  </div>
-  <div class="card">
-    <div class="number">{{ carOffersCount() | number }}</div>
-    <div class="label">Car Offers</div>
-  </div>
-  }
+@if (isLoading()) {
+<div class="ah-loading">
+  <mat-progress-spinner diameter="40" mode="indeterminate" [strokeWidth]="4"></mat-progress-spinner>
 </div>
+} @else if (error()) {
+<p class="error">{{ error() }}</p>
+} @else {
+<div class="stats">
+  <div class="stat">
+    <span class="stat__icon"><mat-icon>group</mat-icon></span>
+    <div>
+      <div class="stat__value">{{ usersCount() | number }}</div>
+      <div class="stat__label">Registered users</div>
+    </div>
+  </div>
+  <div class="stat">
+    <span class="stat__icon"><mat-icon>directions_car</mat-icon></span>
+    <div>
+      <div class="stat__value">{{ carOffersCount() | number }}</div>
+      <div class="stat__label">Car offers</div>
+    </div>
+  </div>
+</div>
+}

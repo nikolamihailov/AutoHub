@@ -1,0 +1,50 @@
+.dialog {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 42rem;
+  padding: 3.2rem 2.8rem 2.4rem;
+  text-align: center;
+
+  h2 {
+    margin-top: 1.6rem;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--c-ink);
+  }
+  p {
+    margin-top: 0.6rem;
+    font-size: 1.5rem;
+    color: var(--c-muted);
+  }
+}
+
+.dialog__icon {
+  display: grid;
+  place-items: center;
+  width: 5.6rem;
+  height: 5.6rem;
+  border-radius: 50%;
+  background: #fee2e2;
+  color: var(--c-danger);
+}
+
+.dialog__actions {
+  display: flex;
+  gap: 1rem;
+  width: 100%;
+  margin-top: 2.4rem;
+
+  .ah-btn {
+    flex: 1;
+  }
+}
+
+.danger {
+  background: var(--c-danger);
+  color: #fff;
+
+  &:hover {
+    background: #b91c1c;
+  }
+}

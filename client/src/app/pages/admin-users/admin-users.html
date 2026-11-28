@@ -1,9 +1,4 @@
-<app-admin-page-header
-  [name]="'Users'"
-  [descriptionTitle]="' View, search, and manage all users of the platform.'"
-  [descriptionText]="
-    'You can scroll to load more users, search users, filter them by role and delete users if they don\'t have car-offers.'
-  "
-/>
-
-<app-users-info></app-users-info>
+<div class="ah-page">
+  <app-admin-page-header [name]="'Users'" [descriptionTitle]="'Search users and remove accounts that have no car offers.'" />
+  <app-users-info></app-users-info>
+</div>

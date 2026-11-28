@@ -1,7 +1,18 @@
-<div class="admin-header">
-  <h1>{{ name }} Management</h1>
-  <p>
-    {{ descriptionTitle }}<br />
-    {{ descriptionText }}
-  </p>
-</div>
+<header class="head">
+  <div class="head__text">
+    <span class="ah-eyebrow">Admin</span>
+    <h1 class="ah-page-title">{{ name }}</h1>
+    @if (descriptionTitle) {
+    <p class="ah-page-sub">{{ descriptionTitle.trim() }}</p>
+    }
+  </div>
+  <div class="head__actions"><ng-content /></div>
+</header>
+
+<nav class="tabs" aria-label="Admin sections">
+  @for (tab of tabs; track tab.link) {
+  <a [routerLink]="tab.link" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+    <mat-icon>{{ tab.icon }}</mat-icon>{{ tab.label }}
+  </a>
+  }
+</nav>

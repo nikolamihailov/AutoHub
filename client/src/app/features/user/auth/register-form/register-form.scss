@@ -1,17 +1,23 @@
-.register-form-wrapper {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  max-width: 420px;
-  margin: 2rem auto;
-  background: #fff;
-  border-radius: 14px;
-  padding: 3rem;
-  box-shadow: 0 2px 16px 0 #0001;
+:host {
+  display: block;
 }
 
-form a {
-  text-decoration: none;
-  color: #046bc2;
-  margin-left: 0.4rem;
+.account-info {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  font-size: 1.3rem;
+  font-style: normal;
+  color: var(--c-muted);
+  justify-content: flex-start;
+}
+
+.account-info-text {
+  padding: 1.2rem 1.4rem;
+  border-radius: var(--radius);
+  background: var(--c-primary-50);
+  font-size: 1.35rem;
+  line-height: 1.6;
+  color: var(--c-text);
 }

@@ -29,6 +29,13 @@ import { FORM_ERROR_MESSAGES } from '../../shared/constants';
 export class Contacts {
   private fb = inject(FormBuilder);
   private toast = inject(ToastrService);
+  protected channels = [
+    { icon: 'call', label: 'Phone', value: '+359 88 428 966', href: 'tel:+35988428966' },
+    { icon: 'mail', label: 'Email', value: 'support@autohub.com', href: 'mailto:support@autohub.com' },
+    { icon: 'schedule', label: 'Opening hours', value: 'Mon–Fri, 09:00–18:00', href: null },
+    { icon: 'place', label: 'Office', value: 'AutoHub Central Office, Sofia', href: null },
+  ];
+
   protected formHelper = FormHelper;
   protected contactsForm: FormGroup;
 

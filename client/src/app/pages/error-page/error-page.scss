@@ -1,67 +1,71 @@
 :host {
+  display: grid;
+  place-items: center;
+  min-height: 100%;
+  padding: 6.4rem 2rem;
+}
+
+.nf {
   display: flex;
   flex-direction: column;
-  gap: 3.2rem;
-  justify-content: center;
   align-items: center;
-  height: 100%;
-  padding: 2rem;
-}
-
-.nf-wrap {
-  margin: 0 auto;
-  max-width: 900px;
+  max-width: 56rem;
   text-align: center;
-  padding: 60px 20px;
+
+  h1 {
+    margin-top: 2.4rem;
+    font-size: clamp(2.4rem, 4vw, 3.2rem);
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--c-ink);
+    letter-spacing: -0.02em;
+  }
+  p {
+    margin-top: 0.8rem;
+    font-size: 1.7rem;
+    color: var(--c-muted);
+  }
 }
 
-.nf-hero {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.digit {
-  font-size: clamp(100px, 15vw, 180px);
-  font-weight: bold;
-  line-height: 1;
-  color: #0f172a;
-}
-
-.tire-img {
-  width: clamp(100px, 15vw, 180px);
-  height: auto;
-  animation: spin 5s linear infinite;
-}
-
-.nf-title {
-  margin-top: 20px;
-  font-size: 2rem;
-  font-weight: bold;
-}
-
-.nf-sub {
-  margin-top: 8px;
-  color: #555;
-}
-
-.nf-actions {
-  margin-top: 20px;
+.nf__code {
   display: flex;
-  justify-content: center;
-  gap: 10px;
-  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.2rem;
 
-  .btn {
-    text-decoration: none;
+  span {
+    font-size: clamp(9rem, 18vw, 16rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    background: linear-gradient(180deg, var(--c-ink), #475569);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
 }
 
-@keyframes spin {
-  from {
-    transform: rotate(0deg);
-  }
+.tire {
+  width: clamp(8rem, 15vw, 13rem);
+  height: auto;
+  animation: roll 6s linear infinite;
+}
+
+@keyframes roll {
   to {
     transform: rotate(360deg);
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tire {
+    animation: none;
+  }
+}
+
+.nf__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 3.2rem;
 }

@@ -1,7 +1,19 @@
-<app-admin-page-header
-  [name]="'Admin Dashboard'"
-  [descriptionTitle]="'Welcome, Administrator!'"
-  [descriptionText]="
-    'Manage users, categories, and car offers. Each section provides infinite scroll, advanced search, and sorting functionality for efficient administration.'
-  "
-/>
+<div class="ah-page">
+  <app-admin-page-header [name]="'Dashboard'" [descriptionTitle]="'Welcome back! Here is an overview of the platform.'" />
+
+  <app-statistics />
+
+  <h2 class="section-title">Manage</h2>
+  <div class="links">
+    @for (link of links; track link.route) {
+    <a class="link ah-surface" [routerLink]="link.route">
+      <span class="link__icon"><mat-icon>{{ link.icon }}</mat-icon></span>
+      <div>
+        <strong>{{ link.title }}</strong>
+        <p>{{ link.text }}</p>
+      </div>
+      <mat-icon class="link__arrow">arrow_forward</mat-icon>
+    </a>
+    }
+  </div>
+</div>

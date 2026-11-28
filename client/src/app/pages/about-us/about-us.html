@@ -1,42 +1,47 @@
-<h1>About us</h1>
-
-<p class="lead">
-  Founded in 2012, we’ve grown into one of the country’s largest car marketplaces. We combine a modern, intuitive UI/UX
-  with end-to-end tools so you can sell your car effortlessly or discover your next one with confidence.
-</p>
-<p class="lead">
-  Expect transparency and quality at every step: advanced searching and filtering, continuous admin moderation to keep
-  listings accurate and trustworthy, and everything else you need to make the right decision—fast.
-</p>
-
-<div class="cards">
-  <mat-card>
-    <h3><mat-icon>emoji_events</mat-icon> Our mission</h3>
+<section class="intro">
+  <div class="intro__inner">
+    <span class="ah-eyebrow light">About AutoHub</span>
+    <h1>The marketplace built around trust</h1>
     <p>
-      Empower drivers with a seamless, fair, and reliable car-trading experience. We focus on clarity, speed, and
-      trust—so every offer feels perfect.
+      Founded in 2012, we've grown into one of the country's largest car marketplaces. We combine a modern, intuitive
+      experience with end-to-end tools so you can sell your car effortlessly or discover your next one with confidence.
     </p>
-    <ul class="feature-list" role="list">
-      <li class="feature-item">
-        <mat-icon color="primary">check_circle</mat-icon>
-        <span>Advanced search & powerful filters</span>
-      </li>
-      <li class="feature-item">
-        <mat-icon color="primary">check_circle</mat-icon>
-        <span>Modern, clean UI/UX across devices</span>
-      </li>
-      <li class="feature-item">
-        <mat-icon color="primary">check_circle</mat-icon>
-        <span>Constant admin moderation for quality</span>
-      </li>
-      <li class="feature-item">
-        <mat-icon color="primary">check_circle</mat-icon>
-        <span>Fair pricing guidance & helpful support</span>
-      </li>
-    </ul>
-  </mat-card>
+  </div>
+</section>
 
-  <mat-card>
-    <app-statistics></app-statistics>
-  </mat-card>
+<div class="ah-page">
+  <app-statistics class="stats" />
+
+  <section class="split">
+    <div>
+      <span class="ah-eyebrow">Our mission</span>
+      <h2 class="ah-section-title">Fair, fast and reliable car trading</h2>
+      <p class="lead">
+        Expect transparency and quality at every step: advanced searching and filtering, continuous admin moderation to
+        keep listings accurate and trustworthy, and everything else you need to make the right decision, fast.
+      </p>
+    </div>
+    <ul class="features ah-surface">
+      @for (f of features; track f.title) {
+      <li>
+        <span class="features__icon"><mat-icon>{{ f.icon }}</mat-icon></span>
+        <div>
+          <strong>{{ f.title }}</strong>
+          <p>{{ f.text }}</p>
+        </div>
+      </li>
+      }
+    </ul>
+  </section>
+
+  <section class="cta">
+    <div>
+      <h2>Ready to find your next car?</h2>
+      <p>Browse hundreds of offers from private sellers and dealerships.</p>
+    </div>
+    <div class="cta__actions">
+      <a routerLink="/car-offers" class="ah-btn ah-btn--light"><mat-icon>directions_car</mat-icon> Browse offers</a>
+      <a routerLink="/contacts" class="ah-btn ah-btn--ghost">Contact us</a>
+    </div>
+  </section>
 </div>

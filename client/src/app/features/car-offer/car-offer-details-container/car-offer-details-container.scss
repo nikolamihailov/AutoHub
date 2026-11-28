@@ -260,7 +260,14 @@
 
 @media (max-width: 960px) {
   .layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  // Grid items default to min-width: auto; the non-wrapping thumbnail row would
+  // otherwise stretch the column past the screen edge.
+  .gallery,
+  .side,
+  .block {
+    min-width: 0;
   }
   // Flatten the main column so the price/seller panel sits right under the photos.
   .main {

@@ -1,9 +1,13 @@
 # 🚗 AutoHub – Full Stack Car Marketplace
 
-## Overview
-AutoHub is a modern, full-stack car marketplace where users can browse, sell, and manage car listings. Built with a **Node.js/Express + MongoDB backend** and a **powerful Angular frontend**, it delivers a seamless experience for guests, registered users, and administrators.  
+**Live demo:** https://autohub-k.vercel.app
 
-The app features **infinite scrolling for all pages, search, filtering, sorting, image galleries, authentication guards, admin management tools, and a responsive design** for all devices.  
+![AutoHub home page](docs/screenshots/home.webp)
+
+## Overview
+AutoHub is a modern, full-stack car marketplace where users can browse, sell, and manage car listings. Built with a **Node.js/Express + MongoDB backend** and an **Angular frontend**, it delivers a seamless experience for guests, registered users, and administrators.
+
+The app features **infinite scrolling, search, category filters, sorting, photo galleries, image uploads (stored as WebP in Vercel Blob), authentication guards, admin management tools, and a responsive design** for all devices.
 
 ---
 
@@ -16,31 +20,36 @@ The app features **infinite scrolling for all pages, search, filtering, sorting,
 [![MongoDB](https://img.shields.io/badge/MongoDB-✓-4DB33D)](https://www.mongodb.com/)
 [![Mongoose](https://img.shields.io/badge/Mongoose-✓-orange)](https://mongoosejs.com/)
 [![JWT](https://img.shields.io/badge/JWT-✓-blue)](https://jwt.io/)
-[![Bcrypt](https://img.shields.io/badge/Bcrypt-✓-blueviolet)](https://www.npmjs.com/package/bcrypt)
+[![bcryptjs](https://img.shields.io/badge/bcryptjs-✓-blueviolet)](https://www.npmjs.com/package/bcryptjs)
+[![Vercel Blob](https://img.shields.io/badge/Vercel_Blob-✓-black)](https://vercel.com/docs/vercel-blob)
 
 ### **Frontend Stack**
-[![Angular](https://img.shields.io/badge/Angular-✓-red)](https://angular.io/)
-[![Angular Material](https://img.shields.io/badge/Angular_Material-✓-blue)](https://material.angular.io/)
-[![Angular Animations](https://img.shields.io/badge/Angular_Animations-✓-green)](https://angular.io/guide/animations)
+[![Angular](https://img.shields.io/badge/Angular-✓-red)](https://angular.dev/)
+[![Angular Material](https://img.shields.io/badge/Angular_Material-✓-blue)](https://material.angular.dev/)
+[![Angular Animations](https://img.shields.io/badge/Angular_Animations-✓-green)](https://angular.dev/guide/animations)
 [![Toastr](https://img.shields.io/badge/Toastr-✓-orange)](https://www.npmjs.com/package/ngx-toastr)
 [![TypeScript](https://img.shields.io/badge/TypeScript-✓-blue)](https://www.typescriptlang.org/)
+
+### **Hosting**
+[![Vercel](https://img.shields.io/badge/Vercel-✓-black)](https://vercel.com/) – frontend and API deployed as one project
 
 ---
 
 ## 📌 Table of Contents
-- [Project Overview](#project-overview)
-- [Features](#features)
-- [Running the Application](#running-the-application)
+- [Project Overview](#-project-overview)
+- [Features](#-features)
+- [Screenshots](#-screenshots)
+- [Running the Application](#-running-the-application)
+- [Deployment (Vercel)](#️-deployment-vercel)
 - [Testing Data](#testing-data)
-- [Project Demo](#project-demo)
 
 ---
 
 ## 📖 Project Overview
-AutoHub is designed for **three user roles**:  
-- **Guests** – explore and search listings  
-- **Registered Users** – manage their own listings and saved offers  
-- **Admins** – control the platform with advanced management tools  
+AutoHub is designed for **three user roles**:
+- **Guests** – explore and search listings
+- **Registered Users** – manage their own listings and saved offers
+- **Admins** – control the platform with advanced management tools
 
 The platform is responsive, interactive, and built for **speed, security, and usability**.
 
@@ -49,41 +58,56 @@ The platform is responsive, interactive, and built for **speed, security, and us
 ## ✨ Features
 
 ### **Guest Features** 🧭
-- 🔍 **Search & Filter** – by brand, model, or category  
-- 📊 **Sort** – by price or creation date  
-- 🖼️ **Image Galleries** – detailed car images & slideshows  
-- 📄 View **About Us** & **Contact Us** pages  
-- 🛡️ Authentication guards for protected pages  
+- 🔍 **Search & Filter** – by brand or model, with one-tap category chips
+- 📊 **Sort** – by price or creation date
+- 🖼️ **Photo Galleries** – full-size viewer with arrows, counter and thumbnails
+- 📄 **About Us** & **Contact Us** pages
+- 🛡️ Authentication guards for protected pages
 - 🎨 Animations, form validations, and toast notifications
 
 ---
 
 ### **Logged-In User Features** 👤
 - All **guest features** plus:
-- 📝 **Profile Management** – edit info & upload profile image  
-- 🚘 **Offer Management** – add, edit, delete car offers  
-- 🏷️ **Mark as Sold** – hide offers from public view  
-- ❤️ **Saved Offers** – add/remove offers to favorites  
-- 🏢 **Dealership Offers** – view all offers from a dealership account (private users’ offers are hidden)
+- 📝 **Profile Management** – edit info & upload a profile photo
+- 🚘 **Offer Management** – add, edit, delete car offers
+- 📸 **Photo Uploads** – drag & drop a main photo and up to 10 gallery photos; set any photo as the main one.
+  Photos are resized and converted to WebP in the browser before upload
+- 🏷️ **Mark as Sold** – hide offers from public view
+- ❤️ **Saved Offers** – add/remove offers to favorites
+- 🏢 **Dealership Offers** – view all offers from a dealership account (private users' offers are hidden)
 
 ---
 
 ### **Admin Features** 🛠️
 - All **logged-in user features** plus:
-- 📋 **Admin Panel** – central hub for platform management  
-- 👥 **User Management** – view & delete accounts  
-- 🗂️ **Category Management** – CRUD with image upload  
-- 🚗 **Car Offer Management** – CRUD with animated image handling  
+- 📋 **Admin Dashboard** – platform statistics and quick links, with tabs between sections
+- 👥 **User Management** – search & delete accounts
+- 🗂️ **Category Management** – create, edit and delete categories with icon upload
+- 🚗 **Car Offer Management** – moderate every listing
 - 🔐 Full access to **all offers** and moderation tools
 
 ---
 
 ## 🎨 Theme & UX
-- Custome components combined with Material Design components  
-- Smooth animations with Angular Animations  
-- Toast notifications for instant feedback  
-- Responsive layout for mobile & desktop  
+- Consistent design system (colour, radius and shadow tokens) shared by every page
+- Custom components combined with Angular Material
+- Smooth animations with Angular Animations
+- Toast notifications for instant feedback
+- Responsive layout for mobile & desktop
 - Form validations for authentication and listings
+
+---
+
+## 📸 Screenshots
+
+| Car offers | Offer details |
+|---|---|
+| ![Car offers with filters](docs/screenshots/car-offers.webp) | ![Offer details](docs/screenshots/car-offer-details.webp) |
+
+| Create an offer | Mobile |
+|---|---|
+| ![Create offer form](docs/screenshots/create-offer.webp) | ![Mobile views](docs/screenshots/mobile.webp) |
 
 ---
 
@@ -93,7 +117,7 @@ The platform is responsive, interactive, and built for **speed, security, and us
 
 - Create `server/.env` with `MONGO_DB_URL_SEC`, `DB_NAME`, `JWT_SECRET` and `BLOB_READ_WRITE_TOKEN`
   (the Blob token is used for image uploads – get it from your Vercel Blob store)
-  
+
 ```bash
 # Navigate to server
 cd server
@@ -101,13 +125,20 @@ cd server
 # Install dependencies
 npm install
 
-# Start server
+# Start server (http://localhost:5173, API under /api)
 npm run dev
 ```
 
 ### **Front-end**
-- `src/environments/environments.ts` is generated by `npm run build` from the `API_URL` env variable.
-  For local dev create it once with `BASE_URL: 'http://localhost:5173'` (or run `node scripts/set-env.mjs`)
+- `src/environments/environments.ts` is gitignored. On Vercel it is generated by `npm run build`
+  (`BASE_URL` = `/api`). For local development create it once:
+
+```ts
+export const environment = {
+  BASE_URL: 'http://localhost:5173/api',
+};
+```
+
 ```bash
 # Navigate to client
 cd client
@@ -118,6 +149,8 @@ npm install
 # Start client
 npm run start
 ```
+
+---
 
 ## ☁️ Deployment (Vercel)
 
@@ -130,28 +163,22 @@ Environment variables (Project → Settings → Environment Variables):
 `MONGO_DB_URL_SEC`, `DB_NAME`, `JWT_SECRET`, and `BLOB_READ_WRITE_TOKEN` (added automatically when a Blob store is connected).
 
 - The server is bundled with esbuild into `server/dist/vercel.cjs` (loaded by `server/index.cjs`), because Vercel
-  Services ships the function without node_modules. Keep the server free of native modules (no sharp/bcrypt).
+  Services ships the function without `node_modules`. Keep the server free of native modules (no sharp/bcrypt).
 - Images are resized and converted to WebP in the browser, sent to `POST /api/uploads` as base64 JSON
   and stored in Vercel Blob. The DB only accepts Blob URLs for image fields.
+- `GET /api/health` reports whether the database and Blob storage are configured.
 - MongoDB Atlas must allow connections from Vercel (Network Access → `0.0.0.0/0`).
 - `server/scripts/migrate-images-to-blob.ts` moved the existing images to Blob (see `IMAGE_CREDITS.md`).
 
+---
+
 ## Testing Data
-- when user is created he automatically has empty array for carOffers and savedCarOffers
- - in the link you can find users, categories and car offers ready to use that you can import in the DB
- - once you import all the db collections, you can login with:
-  email: koleto@abv.bg
-  password: 123456
+- When a user is created they automatically get empty `carOffers` and `savedCarOffers` arrays
+- The link below contains users, categories and car offers ready to import into the DB
+- Once you import all the collections, you can log in with:
+  - email: `koleto@abv.bg`
+  - password: `123456`
 
- - https://drive.google.com/drive/folders/1XC08Wk9idxa-n7C-BKALy13A8bZCKt2T?usp=drive_link
+- https://drive.google.com/drive/folders/1XC08Wk9idxa-n7C-BKALy13A8bZCKt2T?usp=drive_link
 
-## Project Demo
-
-### Live Demo: 
-[<img alt="Play Button" src="https://user-images.githubusercontent.com/114406139/211439129-37c7a037-dde4-49d6-bf62-4ffc4f315fa9.PNG" />](https://autohub-k.netlify.app/home)
-
-<img width="1545" height="1296" alt="Screenshot-80" src="https://github.com/user-attachments/assets/53c6de5e-dcb5-493d-a274-0d06102767d8" />
-
-
-
-
+Demo car photos come from Wikimedia Commons under free licences – see [IMAGE_CREDITS.md](IMAGE_CREDITS.md).

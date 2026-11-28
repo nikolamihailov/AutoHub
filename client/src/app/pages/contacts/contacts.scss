@@ -1,86 +1,86 @@
 :host {
-  display: flex;
-  flex-direction: column;
-  gap: 3.2rem;
-  justify-content: center;
-  align-items: center;
-  height: 100%;
-  padding: 2rem;
+  display: block;
 }
 
-h1 {
-  margin-bottom: 1rem;
-  text-align: center;
-}
-
-h2 {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 1.8rem;
-  margin-bottom: 1rem;
-}
-
-.grid {
+.layout {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2rem;
-  width: 100%;
-  max-width: 900px;
+  grid-template-columns: 36rem 1fr;
+  align-items: start;
+  gap: 2.4rem;
 }
 
-mat-card {
-  padding: 1.6rem;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-  background: #fff;
-  position: relative;
-}
-mat-card form {
-  width: 100%;
-  max-width: none;
-}
-mat-card div.info {
-  height: 100%;
+.channels {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: 2rem;
+  gap: 1.2rem;
 }
 
-mat-card div.info p {
+.channel {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  font-size: 1.4rem;
-  margin: 0.4rem 0;
-}
-
-mat-card div.info a {
-  color: #0077cc;
+  gap: 1.4rem;
+  padding: 1.8rem 2rem;
+  color: inherit;
   text-decoration: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+
+  &:not(.static):hover {
+    border-color: var(--c-primary);
+    box-shadow: var(--shadow);
+  }
+
+  strong {
+    display: block;
+    color: var(--c-ink);
+    overflow-wrap: anywhere;
+  }
 }
 
-mat-card div.info a:hover {
-  text-decoration: underline;
+.channel__icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 4.4rem;
+  height: 4.4rem;
+  border-radius: var(--radius);
+  background: var(--c-primary-50);
+  color: var(--c-primary);
+}
+
+.channel__label {
+  font-size: 1.3rem;
+  color: var(--c-muted);
+}
+
+.form-card {
+  padding: 3.2rem;
+
+  h2 {
+    margin-bottom: 2rem;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--c-ink);
+  }
 }
 
 .map {
-  margin-top: 2rem;
-  width: 100%;
-  max-width: 900px;
-}
-
-.map-wrap {
-  width: 100%;
-  height: 340px;
-  border-radius: 8px;
+  height: 36rem;
+  margin-top: 2.4rem;
   overflow: hidden;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+  iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
 }
 
-@media (max-width: 768px) {
-  .grid {
+@media (max-width: 900px) {
+  .layout {
     grid-template-columns: 1fr;
+  }
+  .form-card {
+    padding: 2.4rem 1.8rem;
   }
 }

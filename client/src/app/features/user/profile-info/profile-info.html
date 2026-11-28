@@ -1,69 +1,68 @@
-<div class="profile-info-wrapper">
-  @if(isLoading){
-  <div class="profile-loading">
-    <mat-progress-spinner
-      diameter="100"
-      mode="indeterminate"
-      color="primary"
-      class="inline-spinner"
-      [strokeWidth]="5"
-    ></mat-progress-spinner>
-  </div>
-  } @else if (user) {
-  <div class="profile-avatar">
-    <img [src]="user.avatar || 'assets/avatar.png'" alt="User Avatar" />
-  </div>
-  <div class="profile-fields">
-    <div class="profile-field">
-      <span class="label">First Name:</span>
-      <span class="value">{{ user.firstName }}</span>
+@if (isLoading) {
+<div class="ah-loading">
+  <mat-progress-spinner diameter="48" mode="indeterminate" [strokeWidth]="4"></mat-progress-spinner>
+</div>
+} @else if (user) {
+<section class="ah-surface hero">
+  <div class="cover"></div>
+  <div class="hero__body">
+    <img class="avatar" [src]="user.avatar || 'assets/avatar.png'" [alt]="user.firstName + ' ' + user.lastName" />
+    <div class="hero__text">
+      <h1>{{ user.firstName }} {{ user.lastName }}</h1>
+      <p class="email"><mat-icon>mail</mat-icon>{{ user.email }}</p>
+      <div class="badges">
+        <span class="badge">{{ accountTypes[user.accountType] }}</span>
+        @if (user.role === 'admin') {
+        <span class="badge badge--dark"><mat-icon>shield</mat-icon>Admin</span>
+        }
+      </div>
     </div>
-    <div class="profile-field">
-      <span class="label">Last Name:</span>
-      <span class="value">{{ user.lastName }}</span>
-    </div>
-    <div class="profile-field">
-      <span class="label">Email:</span>
-      <span class="value">{{ user.email }}</span>
-    </div>
-    <div class="profile-field">
-      <span class="label">Role:</span>
-      <span class="value">{{ user.role }}</span>
-    </div>
-    <div class="profile-field">
-      <span class="label">Account Type:</span>
-      <span class="value">{{ accountTypes[user.accountType] }}</span>
-    </div>
-    <div class="account-info">
-      <span>Account's Type Information</span>
-      <button
-        type="button"
-        class="icon-btn info-btn"
-        (click)="toggleShowInfoBtn()"
-        tabindex="-1"
-        aria-label="Account type info"
-        mat-icon-button
-      >
-        <mat-icon>info</mat-icon>
-      </button>
-    </div>
-
-    @if (showAccountInfo) {
-    <div class="account-info-text">
-      <strong>Private Account:</strong> Others can't access all your active offers at once.<br /><br />
-      <strong>Dealership:</strong> All your active offers are visible to others in your profile.
-    </div>
-    }
-  </div>
-  <div>
-    <button class="btn" (click)="handleEditBtn()">
-      Edit
-      <mat-icon style="font-size: 2rem">edit</mat-icon>
+    <button type="button" class="ah-btn ah-btn--primary edit" (click)="handleEditBtn()">
+      <mat-icon>edit</mat-icon> Edit profile
     </button>
   </div>
-  } @else if (errorMsg) {
-  <div class="profile-error">
-    {{ errorMsg }}
+</section>
+
+<section class="tiles">
+  <a class="ah-surface tile" routerLink="/car-offers/mine">
+    <span class="tile__icon"><mat-icon>directions_car</mat-icon></span>
+    <span class="tile__value">{{ user.carOffers.length || 0 }}</span>
+    <span class="tile__label">My offers</span>
+  </a>
+  <a class="ah-surface tile" routerLink="/car-offers/saved">
+    <span class="tile__icon"><mat-icon>favorite</mat-icon></span>
+    <span class="tile__value">{{ user.savedCarOffers.length || 0 }}</span>
+    <span class="tile__label">Saved offers</span>
+  </a>
+  <a class="ah-surface tile tile--cta" routerLink="/car-offers/add">
+    <span class="tile__icon"><mat-icon>add</mat-icon></span>
+    <span class="tile__value">New</span>
+    <span class="tile__label">Create an offer</span>
+  </a>
+</section>
+
+<section class="ah-surface info">
+  <h2>Account types</h2>
+  <div class="types">
+    <div class="type" [class.current]="user.accountType === 'privateAccount'">
+      <mat-icon>person</mat-icon>
+      <div>
+        <strong>Private account</strong>
+        <p>Your offers are only listed one by one; others can't browse all of them on one page.</p>
+      </div>
+    </div>
+    <div class="type" [class.current]="user.accountType === 'dealership'">
+      <mat-icon>storefront</mat-icon>
+      <div>
+        <strong>Dealership</strong>
+        <p>Buyers can open your dealer page and see all your active offers at once.</p>
+      </div>
+    </div>
   </div>
-  }
+</section>
+} @else if (errorMsg) {
+<div class="ah-empty">
+  <mat-icon>error_outline</mat-icon>
+  <h3>{{ errorMsg }}</h3>
 </div>
+}

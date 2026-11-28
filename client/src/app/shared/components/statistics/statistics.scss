@@ -1,28 +1,47 @@
+:host {
+  display: block;
+}
+
 .stats {
   display: grid;
-  grid-template-columns: repeat(2, minmax(160px, 200px));
-  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr));
+  gap: 1.6rem;
 }
-.card {
-  padding: 18px;
-  border-radius: 12px;
-  background: #046bc2;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
-  text-align: center;
-}
-.number {
-  font-size: clamp(28px, 6vw, 42px);
-  font-weight: 800;
-  color: white;
-}
-.label {
-  color: white;
-  margin-top: 6px;
-}
-.stats-loading {
+
+.stat {
   display: flex;
   align-items: center;
-  justify-content: center;
-  grid-column: 1 / -1;
-  min-height: 200px;
+  gap: 1.6rem;
+  padding: 2.4rem;
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-lg);
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+}
+
+.stat__icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 5.2rem;
+  height: 5.2rem;
+  border-radius: var(--radius);
+  background: var(--c-primary-50);
+  color: var(--c-primary);
+}
+
+.stat__value {
+  font-size: 3.2rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--c-ink);
+}
+
+.stat__label {
+  font-weight: 600;
+  color: var(--c-muted);
+}
+
+.error {
+  color: var(--c-danger);
 }

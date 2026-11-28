@@ -1,7 +1,7 @@
-<div class="register-form-wrapper">
-  <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+  <form class="ah-form" [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+    <div class="ah-grid-2">
     <div class="form-group">
-      <label for="firstName">First Name *</label>
+      <label for="firstName">First name</label>
       <input
         type="text"
         id="firstName"
@@ -13,7 +13,7 @@
     </div>
 
     <div class="form-group">
-      <label for="lastName">Last Name *</label>
+      <label for="lastName">Last name</label>
       <input
         type="text"
         id="lastName"
@@ -23,9 +23,10 @@
       />
       <form-err-messages [form]="registerForm" field="lastName" [messages]="errorMessages['lastName']!" />
     </div>
+    </div>
 
     <div class="form-group">
-      <label for="email">Email *</label>
+      <label for="email">Email</label>
       <input
         type="email"
         id="email"
@@ -38,7 +39,7 @@
     </div>
 
     <div class="form-group">
-      <label for="password">Password *</label>
+      <label for="password">Password</label>
       <div class="input-wrapper">
         <input
           [type]="showPassword ? 'text' : 'password'"
@@ -63,7 +64,7 @@
     </div>
 
     <div class="form-group">
-      <label for="accountType">Account Type *</label>
+      <label for="accountType">Account type</label>
       <select
         id="accountType"
         formControlName="accountType"
@@ -78,7 +79,7 @@
       <form-err-messages [form]="registerForm" field="accountType" [messages]="errorMessages['accountType']!" />
 
       <div class="account-info">
-        <span>Account's Type Information</span>
+        <span>What is the difference?</span>
         <button
           type="button"
           class="icon-btn info-btn"
@@ -108,8 +109,7 @@
         class="inline-spinner"
         [strokeWidth]="3"
       ></mat-progress-spinner>
-      } @else { Register }
+      } @else { Create account }
     </button>
-    <p>Alredy have an account? <a routerLink="/login">Login</a></p>
+    <p class="ah-form__foot">Already have an account? <a routerLink="/login">Log in</a></p>
   </form>
-</div>

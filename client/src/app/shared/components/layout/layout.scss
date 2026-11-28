@@ -4,3 +4,9 @@
   min-height: 100vh;
   background: var(--c-bg);
 }
+
+// Grid items default to min-width: auto, so wide content (e.g. a scrolling tab
+// row) would stretch the whole page column on mobile. Let it shrink instead.
+main {
+  min-width: 0;
+}

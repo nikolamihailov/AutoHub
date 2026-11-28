@@ -1,100 +1,68 @@
-<div class="profile-edit-wrapper">
-  @if (isLoading) {
-  <div class="profile-loading">
-    <mat-progress-spinner
-      diameter="100"
-      mode="indeterminate"
-      color="primary"
-      class="inline-spinner"
-      [strokeWidth]="5"
-    ></mat-progress-spinner>
-  </div>
-  } @else if (editForm) {
-  <form [formGroup]="editForm" (ngSubmit)="onSubmit()">
-    <div class="avatar-upload-group">
-      <input
-        type="file"
-        id="avatar-upload"
-        accept="image/*"
-        (change)="onAvatarChange($event)"
-        [hidden]="true"
-        #avatarInput
-      />
-
-      <div class="avatar-click-area" (click)="avatarInput.click()">
-        <img class="avatar-preview-img" [src]="avatarPreview || 'assets/avatar.png'" alt="Avatar" />
-
-        @if (avatarPreview) {
-        <button
-          type="button"
-          class="remove-avatar-btn"
-          (click)="removeAvatar(); $event.stopPropagation()"
-          mat-icon-button
-          aria-label="Remove avatar"
-        >
-          <mat-icon>close</mat-icon>
+@if (isLoading && !editForm) {
+<div class="ah-loading">
+  <mat-progress-spinner diameter="48" mode="indeterminate" [strokeWidth]="4"></mat-progress-spinner>
+</div>
+} @else if (editForm) {
+<form class="ah-form ah-surface card" [formGroup]="editForm" (ngSubmit)="onSubmit()">
+  <div class="avatar-row">
+    <input type="file" accept="image/*" class="file" (change)="onAvatarChange($event)" #avatarInput />
+    <button type="button" class="avatar" (click)="avatarInput.click()" aria-label="Change profile photo">
+      <img [src]="avatarPreview || 'assets/avatar.png'" alt="Profile photo" />
+      <span class="avatar__overlay"><mat-icon>photo_camera</mat-icon></span>
+    </button>
+    <div class="avatar-text">
+      <strong>Profile photo</strong>
+      <span>JPG, PNG or WebP. It's cropped to a circle.</span>
+      <div class="avatar-actions">
+        <button type="button" class="ah-btn ah-btn--light sm" (click)="avatarInput.click()">
+          <mat-icon>upload</mat-icon> Upload new
         </button>
+        @if (avatarPreview) {
+        <button type="button" class="link-danger" (click)="removeAvatar()">Remove</button>
         }
-
-        <span class="avatar-caption">Click on the image to change</span>
       </div>
     </div>
+  </div>
 
+  <div class="ah-grid-2">
     <div class="form-group">
-      <label for="firstName">First Name *</label>
-      <input
-        type="text"
-        id="firstName"
-        formControlName="firstName"
-        [class.valid]="isValid('firstName')"
-        [class.invalid]="isInvalid('firstName')"
-      />
+      <label for="firstName">First name</label>
+      <input type="text" id="firstName" formControlName="firstName"
+        [class.valid]="isValid('firstName')" [class.invalid]="isInvalid('firstName')" />
       <form-err-messages [form]="editForm" field="firstName" [messages]="errorMessages['firstName']!" />
     </div>
-
     <div class="form-group">
-      <label for="lastName">Last Name *</label>
-      <input
-        type="text"
-        id="lastName"
-        formControlName="lastName"
-        [class.valid]="isValid('lastName')"
-        [class.invalid]="isInvalid('lastName')"
-      />
+      <label for="lastName">Last name</label>
+      <input type="text" id="lastName" formControlName="lastName"
+        [class.valid]="isValid('lastName')" [class.invalid]="isInvalid('lastName')" />
       <form-err-messages [form]="editForm" field="lastName" [messages]="errorMessages['lastName']!" />
     </div>
+  </div>
 
-    <div class="form-group">
-      <label for="accountType">Account Type *</label>
-      <select
-        id="accountType"
-        formControlName="accountType"
-        [class.valid]="isValid('accountType')"
-        [class.invalid]="isInvalid('accountType')"
-      >
-        <option value="" disabled>Select account type</option>
-        @for (type of accountTypes; track type.value) {
-        <option [value]="type.value">{{ type.label }}</option>
-        }
-      </select>
-      <form-err-messages [form]="editForm" field="accounType" [messages]="errorMessages['accounType']!" />
-    </div>
+  <div class="form-group">
+    <label for="accountType">Account type</label>
+    <select id="accountType" formControlName="accountType"
+      [class.valid]="isValid('accountType')" [class.invalid]="isInvalid('accountType')">
+      <option value="" disabled>Select account type</option>
+      @for (type of accountTypes; track type.value) {
+      <option [value]="type.value">{{ type.label }}</option>
+      }
+    </select>
+    <form-err-messages [form]="editForm" field="accountType" [messages]="errorMessages['accountType']!" />
+  </div>
 
+  <div class="actions">
+    <a class="ah-btn ah-btn--light" routerLink="/profile">Cancel</a>
     <button type="submit" [disabled]="editForm.invalid || isLoading">
       @if (isLoading) {
-      <mat-progress-spinner
-        diameter="20"
-        mode="indeterminate"
-        color="primary"
-        class="inline-spinner"
-        [strokeWidth]="3"
-      ></mat-progress-spinner>
-      } @else { Save Changes }
+      <mat-progress-spinner diameter="20" mode="indeterminate" [strokeWidth]="3"></mat-progress-spinner>
+      } @else { Save changes }
     </button>
-  </form>
-  } @else if (errorMsg) {
-  <div class="profile-error">
-    {{ errorMsg }}
   </div>
-  }
+</form>
+} @else if (errorMsg) {
+<div class="ah-empty">
+  <mat-icon>error_outline</mat-icon>
+  <h3>{{ errorMsg }}</h3>
 </div>
+}

@@ -3,7 +3,7 @@ import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Observable, finalize, of, switchMap } from 'rxjs';
 import imageCompression from 'browser-image-compression';
 import { ToastrService } from 'ngx-toastr';
@@ -15,9 +15,9 @@ import { Category } from '../../../../models';
 
 @Component({
   selector: 'app-category-edit-form',
-  imports: [ReactiveFormsModule, MatIconModule, MatProgressSpinnerModule, FormErrMessagesComponent],
+  imports: [ReactiveFormsModule, MatIconModule, MatProgressSpinnerModule, FormErrMessagesComponent, RouterLink],
   templateUrl: './category-edit-form.html',
-  styleUrl: './category-edit-form.scss',
+  styleUrl: '../category-add-form/category-add-form.scss',
 })
 export class CategoryEditForm {
   private fb = inject(FormBuilder);

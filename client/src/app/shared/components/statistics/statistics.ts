@@ -4,11 +4,12 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { StatsService } from '../../../core/services';
 import { DecimalPipe } from '@angular/common';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatIconModule } from '@angular/material/icon';
 
 @Component({
   selector: 'app-statistics',
   standalone: true,
-  imports: [DecimalPipe, MatProgressSpinnerModule],
+  imports: [DecimalPipe, MatProgressSpinnerModule, MatIconModule],
   templateUrl: './statistics.html',
   styleUrl: './statistics.scss',
 })

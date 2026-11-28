@@ -4,7 +4,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { FormErrMessagesComponent } from '../../../../shared/components';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { Observable, finalize, of, switchMap } from 'rxjs';
 import { ToastrService } from 'ngx-toastr';
 import imageCompression from 'browser-image-compression';
@@ -14,7 +14,7 @@ import { FORM_ERROR_MESSAGES } from '../../../../shared/constants';
 
 @Component({
   selector: 'app-category-add-form',
-  imports: [ReactiveFormsModule, MatIconModule, MatProgressSpinnerModule, FormErrMessagesComponent],
+  imports: [ReactiveFormsModule, MatIconModule, MatProgressSpinnerModule, FormErrMessagesComponent, RouterLink],
   templateUrl: './category-add-form.html',
   styleUrl: './category-add-form.scss',
 })

@@ -1,6 +1,6 @@
 import { Component, DestroyRef, inject, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { CommonModule } from '@angular/common';
@@ -22,6 +22,7 @@ import { AccountType, User } from '../../../models';
     MatIconModule,
     MatProgressSpinnerModule,
     CommonModule,
+    RouterLink,
   ],
   templateUrl: './profile-edit-form.html',
   styleUrl: './profile-edit-form.scss',
